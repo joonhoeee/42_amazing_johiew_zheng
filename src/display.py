@@ -5,7 +5,7 @@ def output(
     maze: MazeGenerator, highlight: tuple[int, int] | None = None
 ) -> str:
     total_maze: list[str] = []
-    color_list: list[int] = [97, 90, 93, 94, 95]
+    color_list: list[int] = [97, 90, 91, 92, 93, 94, 95, 96]
     color: int = color_list[maze.color]
     color_42: int = maze.color_42
 
@@ -15,8 +15,22 @@ def output(
         for x, column in enumerate(row):
             if column & 1 and column & 8:
                 to_print1.append(f"\033[{color}m██\033[0m")
-                to_print1.append(f"\033[{color}m██\033[0m")
-                to_print2.append(f"\033[{color}m██\033[0m")
+                if (
+                    (y - 1) > 0
+                    and (y - 1, x) in maze.cells_42
+                    and (y, x) in maze.cells_42
+                ):
+                    to_print1.append(f"\033[{color_42}m██\033[0m")
+                else:
+                    to_print1.append(f"\033[{color}m██\033[0m")
+                if (
+                    (x - 1) > 0
+                    and (y, x - 1) in maze.cells_42
+                    and (y, x) in maze.cells_42
+                ):
+                    to_print2.append(f"\033[{color_42}m██\033[0m")
+                else:
+                    to_print2.append(f"\033[{color}m██\033[0m")
                 if (y, x) in maze.cells_42:
                     to_print2.append(f"\033[{color_42}m██\033[0m")
                 elif (x, y) == maze.exit:
