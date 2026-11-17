@@ -9,9 +9,11 @@ import sys
 
 def main() -> None:
     prompt: bool = True
+    loop: bool = True
+    animate: bool = False
     delay = 0.05
     seed: int = random.randint(0, 9999)
-    width: int = 45
+    width: int = 40
     height: int = 25
     start: tuple[int, int] = (0, 0)
     end: tuple[int, int] = ((width - 1), (height - 1))
@@ -27,7 +29,10 @@ def main() -> None:
             print("\033[H" + frame, end="", flush=True)
             time.sleep(delay)
 
-        generator.generate()
+        if animate:
+            generator.generate(my_draw)
+        else:
+            generator.generate()
         print("\033[2J\033[H", end="")
         print(display.output(generator))
         output_maze(generator)
@@ -36,7 +41,7 @@ def main() -> None:
         )
         print(result.stdout)
         time.sleep(5.0)
-        if not prompt:
+        if not loop:
             break
         if prompt:
             print(f"\033[{height * 2 + 9};1H\033[J", end="")
@@ -44,11 +49,12 @@ def main() -> None:
             maze_type = "Perfect" if perfect else "Imperfect"
             print(f"2. Maze type: {maze_type} Enter '2' to change type.")
             print("3. Press 3 to change wall's color")
+            print("4. Press 4 to change 42's color")
             print("Press enter to generate same maze again")
             print("Enter '67' to generate random maze")
             print("Enter 'exit' to quit")
             while True:
-                print(f"\033[{height * 2 + 16};1H\033[J", end="")
+                print(f"\033[{height * 2 + 17};1H\033[J", end="")
                 user_input1: str = input("Input: ")
                 if not user_input1:
                     break
@@ -57,19 +63,23 @@ def main() -> None:
                     break
                 elif user_input1 == "exit":
                     sys.exit()
-                elif user_input1 == '1':
-                    seed = int(input('Seed: '))
+                elif user_input1 == "1":
+                    seed = int(input("Seed: "))
                     break
-                elif user_input1 == '2':
-                    if maze_type == 'Perfect':
+                elif user_input1 == "2":
+                    if maze_type == "Perfect":
                         perfect = False
                         break
                     else:
                         perfect = True
                         break
-                elif user_input1 == '3':
+                elif user_input1 == "3":
                     generator.color = (generator.color + 1) % 5
                     print("\033[2J\033[H", end="")
+                    print(display.output(generator))
+                elif user_input1 == "4":
+                    print(f"\033[{height * 2 + 18};1H\033[J", end="")
+                    generator.color_42 = int(input("Color: "))
                     print(display.output(generator))
                 else:
                     continue

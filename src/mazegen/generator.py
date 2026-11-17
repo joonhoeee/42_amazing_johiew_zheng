@@ -13,7 +13,8 @@ class MazeGenerator:
         output_file: str,
         seed: int | None = None,
         perfect: bool = False,
-        color: int = 0
+        color: int = 0,
+        color_42: int = 96
     ):
         self.width = width
         self.height = height
@@ -27,6 +28,7 @@ class MazeGenerator:
         self.visited: list[list[bool]] = []
         self.cells_42: set[tuple[int, int]] = set()
         self.color = color
+        self.color_42 = color_42
 
     def pattern_42(self) -> None:
         x: int = round(self.width / 2 - 1) - 3
@@ -102,7 +104,10 @@ class MazeGenerator:
                                 edge_dead_end_open.append(
                                     (y, x, ny, nx, nb, ob)
                                 )
-                        if self.maze[y][x] in (7, 11, 13, 14) and edge_dead_end_open:
+                        if (
+                            self.maze[y][x] in (7, 11, 13, 14)
+                            and edge_dead_end_open
+                        ):
                             cy, cx, ny, nx, nb, ob = random.choice(
                                 edge_dead_end_open
                             )
@@ -147,17 +152,12 @@ class MazeGenerator:
                         and 0 <= ny < self.height
                         and (ny, nx) not in self.cells_42
                     ):
-                        edge_dead_end_open.append(
-                            (sy, sx, ny, nx, nb, ob)
-                        )
+                        edge_dead_end_open.append((sy, sx, ny, nx, nb, ob))
                 if self.maze[y][x] in (7, 11, 13, 14) and edge_dead_end_open:
                     print(edge_dead_end_open)
-                    cy, cx, ny, nx, nb, ob = random.choice(
-                        edge_dead_end_open
-                    )
+                    cy, cx, ny, nx, nb, ob = random.choice(edge_dead_end_open)
                     self.maze[cy][cx] -= nb
                     self.maze[ny][nx] -= ob
-
 
     def generate(
         self, on_step: Callable[[int, int], None] | None = None
@@ -170,5 +170,6 @@ class MazeGenerator:
                 visited.append(False)
             self.maze.append(row)
             self.visited.append(visited)
-        self.pattern_42()
+        if self.width > 8 and self.height > 6:
+            self.pattern_42()
         self.carve(on_step)

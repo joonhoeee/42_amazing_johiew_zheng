@@ -7,6 +7,7 @@ def output(
     total_maze: list[str] = []
     color_list: list[int] = [97, 90, 93, 94, 95]
     color: int = color_list[maze.color]
+    color_42: int = maze.color_42
 
     for y, row in enumerate(maze.maze):
         to_print1: list[str] = []
@@ -17,7 +18,7 @@ def output(
                 to_print1.append(f"\033[{color}m██\033[0m")
                 to_print2.append(f"\033[{color}m██\033[0m")
                 if (y, x) in maze.cells_42:
-                    to_print2.append("\033[96m██\033[0m")
+                    to_print2.append(f"\033[{color_42}m██\033[0m")
                 elif (x, y) == maze.exit:
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
