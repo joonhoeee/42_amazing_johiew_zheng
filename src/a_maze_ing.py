@@ -8,8 +8,8 @@ from prompt import instruction
 
 
 def main() -> None:
-    prompt_status: bool = True
-    loop_strategy: bool = False
+    prompt_status: bool = False
+    loop_strategy: bool = True
     animate: bool = True
     delay = 0.01
     seed: int = random.randint(0, 9999)
@@ -48,11 +48,11 @@ def main() -> None:
             generator.generate()
         print(display.output(generator))
         output_maze(generator)
-        result = subprocess.run(
-            ["make", "check"], capture_output=True, text=True
-        )
-        print(stragety_list[strategy])
-        print(result.stdout)
+        # result = subprocess.run(
+        #     ["make", "check"], capture_output=True, text=True
+        # )
+        # print(stragety_list[strategy])
+        # print(result.stdout)
         time.sleep(5.0)
         # break
         if not prompt_status:
