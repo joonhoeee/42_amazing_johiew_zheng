@@ -8,18 +8,19 @@ from prompt import instruction
 
 
 def main() -> None:
-    prompt_status: bool = False
-    loop_strategy: bool = True
+    prompt_status: bool = True
+    loop_strategy: bool = False
     animate: bool = True
     delay = 0.01
     seed: int = random.randint(0, 9999)
+    # seed = 42
     width: int = 50
     height: int = 25
     start: tuple[int, int] = (0, 0)
     end: tuple[int, int] = ((width - 1), (height - 1))
-    perfect = False
+    perfect = True
     strategy: int = 0
-    stragety_list: list[str] = ["backtracking", 'hnk']
+    stragety_list: list[str] = ["backtracking", 'hnk', 'growing tree']
     generator = MazeGenerator(
         width, height, start, end, "output_maze.txt", seed, perfect
     )

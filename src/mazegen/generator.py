@@ -9,7 +9,7 @@ class MazeGenerator:
         width: int,
         height: int,
         entry: tuple,
-        end: tuple,
+        exit: tuple,
         output_file: str,
         seed: int | None = None,
         perfect: bool = False,
@@ -20,7 +20,7 @@ class MazeGenerator:
         self.width = width
         self.height = height
         self.entry = entry
-        self.exit = end
+        self.exit = exit
         self.output_file = output_file
         self.seed = seed
         self.perfect = perfect
@@ -62,35 +62,34 @@ class MazeGenerator:
     def imperfect_insert(self, y: int, x: int) -> None:
         directions = [(-1, 0, 1, 4), (0, 1, 2, 8), (1, 0, 4, 1), (0, -1, 8, 2)]
         edge_dead_end_open: list[tuple] = []
-        if not self.perfect:
-            if self.maze[y][x] in (7, 11, 13, 14):
-                for direction in directions:
-                    dy, dx, nb, ob = direction
-                    nx = x + dx
-                    ny = y + dy
-                    if (15 - self.maze[y][x]) == ob:
-                        if (
-                            0 <= nx < self.width
-                            and 0 <= ny < self.height
-                            and (ny, nx) not in self.cells_42
-                        ):
-                            self.maze[y][x] -= nb
-                            self.maze[ny][nx] -= ob
-                            break
-                    elif (
-                        self.maze[y][x] & nb
-                        and 0 <= nx < self.width
+        if self.maze[y][x] in (7, 11, 13, 14, 15):
+            for direction in directions:
+                dy, dx, nb, ob = direction
+                nx = x + dx
+                ny = y + dy
+                if (15 - self.maze[y][x]) == ob or self.maze[y][x] == 15:
+                    if (
+                        0 <= nx < self.width
                         and 0 <= ny < self.height
                         and (ny, nx) not in self.cells_42
                     ):
-                        edge_dead_end_open.append((y, x, ny, nx, nb, ob))
-                if self.maze[y][x] in (7, 11, 13, 14) and edge_dead_end_open:
-                    cy, cx, ny, nx, nb, ob = random.choice(edge_dead_end_open)
-                    self.maze[cy][cx] -= nb
-                    self.maze[ny][nx] -= ob
+                        self.maze[y][x] -= nb
+                        self.maze[ny][nx] -= ob
+                        break
+                elif (
+                    self.maze[y][x] & nb
+                    and 0 <= nx < self.width
+                    and 0 <= ny < self.height
+                    and (ny, nx) not in self.cells_42
+                ):
+                    edge_dead_end_open.append((y, x, ny, nx, nb, ob))
+            if self.maze[y][x] in (7, 11, 13, 14) and edge_dead_end_open:
+                cy, cx, ny, nx, nb, ob = random.choice(edge_dead_end_open)
+                self.maze[cy][cx] -= nb
+                self.maze[ny][nx] -= ob
 
     def backtracking(
-        self, on_step: Callable[[int, int], None] | None = None
+        self, animation: Callable[[int, int], None] | None = None
     ) -> None:
         directions = [(-1, 0, 1, 4), (0, 1, 2, 8), (1, 0, 4, 1), (0, -1, 8, 2)]
         path: list[list[tuple[int, int, int, int, int, int]]] = [[]]
@@ -129,14 +128,14 @@ class MazeGenerator:
                     self.maze[cy][cx] -= nb
                     self.maze[ny][nx] -= ob
                     y, x = ny, nx
-                    if on_step is not None:
-                        on_step(x, y)
+                    if animation is not None:
+                        animation(x, y)
                     break
 
         if not self.perfect:
             self.imperfect_insert(sy, sx)
 
-    def hnk(self, on_step: Callable[[int, int], None] | None = None) -> None:
+    def hnk(self, animation: Callable[[int, int], None] | None = None) -> None:
         directions = [(-1, 0, 1, 4), (0, 1, 2, 8), (1, 0, 4, 1), (0, -1, 8, 2)]
         x: int = self.rng.randint(0, self.width - 1)
         y: int = self.rng.randint(0, self.height - 1)
@@ -194,57 +193,11 @@ class MazeGenerator:
                     self.maze[cy][cx] -= nb
                     self.maze[ny][nx] -= ob
                     y, x = ny, nx
-                    if on_step is not None:
-                        on_step(x, y)
-
-    def growing_tree(
-        self, on_step: Callable[[int, int], None] | None = None
-    ) -> None:
-        directions = [(-1, 0, 1, 4), (0, 1, 2, 8), (1, 0, 4, 1), (0, -1, 8, 2)]
-        path: list[list[tuple[int, int, int, int, int, int]]] = [[]]
-        x: int = self.rng.randint(0, self.width - 1)
-        y: int = self.rng.randint(0, self.height - 1)
-        if (y, x) in self.cells_42:
-            x = round(self.width / 2 - 1)
-            y = math.ceil(self.height / 2 - 1)
-        sx = x
-        sy = y
-        while path:
-            candidate: list[tuple[int, int, int, int, int, int]] = []
-            self.visited[y][x] = True
-            for direction in directions:
-                dy, dx, nb, ob = direction
-                nx = x + dx
-                ny = y + dy
-                if 0 <= nx < self.width and 0 <= ny < self.height:
-                    if not self.visited[ny][nx]:
-                        candidate.append((y, x, ny, nx, nb, ob))
-
-            if not candidate:
-                if not self.perfect:
-                    self.imperfect_insert(y, x)
-                while path and not path[-1]:
-                    path.pop()
-            else:
-                path.append(candidate)
-
-            while path and path[-1]:
-                idx = self.rng.randrange(len(path[-1]))
-                item = path[-1].pop(idx)
-                cy, cx, ny, nx, nb, ob = item
-                if not self.visited[ny][nx]:
-                    self.maze[cy][cx] -= nb
-                    self.maze[ny][nx] -= ob
-                    y, x = ny, nx
-                    if on_step is not None:
-                        on_step(x, y)
-                    break
-
-        if not self.perfect:
-            self.imperfect_insert(sy, sx)
+                    if animation is not None:
+                        animation(x, y)
 
     def generate(
-        self, on_step: Callable[[int, int], None] | None = None
+        self, animation: Callable[[int, int], None] | None = None
     ) -> None:
         stragety_list = [self.backtracking, self.hnk]
         for y in range(self.height):
@@ -257,7 +210,4 @@ class MazeGenerator:
             self.visited.append(visited)
         if self.width > 8 and self.height > 6:
             self.pattern_42()
-        if on_step:
-            stragety_list[self.strategy](on_step)
-        else:
-            stragety_list[self.strategy]()
+        stragety_list[self.strategy](animation)
