@@ -16,7 +16,7 @@ class MazeGenerator:
         perfect: bool = False,
         color: int = 0,
         color_42: int = 96,
-        stragety: StrategyType = StrategyType.DEPTH_FIRST_SEARCH,
+        strategy: StrategyType = StrategyType.DEPTH_FIRST_SEARCH,
     ):
         self.width = width
         self.height = height
@@ -31,7 +31,7 @@ class MazeGenerator:
         self.cells_42: set[tuple[int, int]] = set()
         self.color = color
         self.color_42 = color_42
-        self.strategy = stragety
+        self.strategy = strategy
 
     def pattern_42(self) -> None:
         x: int = round(self.width / 2 - 1) - 3
@@ -121,7 +121,6 @@ class MazeGenerator:
                 path.append(candidate)
 
             while path and path[-1]:
-                
                 idx = self.rng.randrange(len(path[-1]))
                 item = path[-1].pop(idx)
                 cy, cx, ny, nx, nb, ob = item
@@ -210,4 +209,7 @@ class MazeGenerator:
             self.visited.append(visited)
         if self.width > 8 and self.height > 6:
             self.pattern_42()
-        stragety_list[self.strategy](animation)
+        if self.strategy == StrategyType.DEPTH_FIRST_SEARCH:
+            self.backtracking(animation)
+        elif self.strategy == StrategyType.HUNT_AND_KILL:
+            self.hnk(animation)
