@@ -2,27 +2,25 @@ from mazegen import MazeGenerator
 import display
 from output import output_maze
 import time
-import random
 import subprocess
 from prompt import instruction
+from load_config import load_config
 
 
 def main() -> None:
-    prompt_status: bool = False
-    loop_strategy: bool = True
+    config = load_config()
+    prompt_status: bool = True
     animate: bool = True
-    delay = 0.01
-    seed: int = random.randint(0, 9999)
-    # seed = 42
-    width: int = 50
-    height: int = 25
-    start: tuple[int, int] = (0, 0)
-    end: tuple[int, int] = ((width - 1), (height - 1))
-    perfect = True
-    strategy: int = 0
-    stragety_list: list[str] = ["backtracking", 'hnk', 'growing tree']
+    delay: float = 0.01
     generator = MazeGenerator(
-        width, height, start, end, "output_maze.txt", seed, perfect
+        width=config.width,
+        height=config.height,
+        entry=config.entry,
+        end=config.exit,
+        output_file=config.output_file,
+        seed=config.seed,
+        perfect=config.perfect,
+        strategy=config.strategy,
     )
 
     def my_draw(y: int, x: int) -> None:
@@ -32,14 +30,14 @@ def main() -> None:
 
     while True:
         generator = MazeGenerator(
-            width,
-            height,
-            start,
-            end,
-            "output_maze.txt",
-            seed,
-            perfect,
-            stragety=strategy,
+            width=config.width,
+            height=config.height,
+            entry=config.entry,
+            end=config.end,
+            output_file=config.output_file,
+            seed=config.seed,
+            perfect=config.perfect,
+            stragety=config.strategy,
         )
         print("\033[2J\033[H", end="")
         if animate:
@@ -48,20 +46,18 @@ def main() -> None:
             generator.generate()
         print(display.output(generator))
         output_maze(generator)
-        # result = subprocess.run(
-        #     ["make", "check"], capture_output=True, text=True
-        # )
-        # print(stragety_list[strategy])
-        # print(result.stdout)
+        result = subprocess.run(
+            ["make", "check"], capture_output=True, text=True
+        )
+        print(result.stdout)
         time.sleep(5.0)
         # break
         if not prompt_status:
-            if loop_strategy:
-                strategy = (strategy + 1) % 2
+            config.strategy.next()
             continue
         if prompt_status:
-            seed, strategy, perfect = instruction(
-                generator, seed, strategy, perfect
+            config.seed, config.strategy, config.perfect = instruction(
+                generator, config.seed, config.strategy, config.perfect
             )
 
 

@@ -1,6 +1,7 @@
 from collections.abc import Callable
 import math
 import random
+from header_file import StrategyType
 
 
 class MazeGenerator:
@@ -15,7 +16,7 @@ class MazeGenerator:
         perfect: bool = False,
         color: int = 0,
         color_42: int = 96,
-        stragety: int = 0,
+        stragety: StrategyType = StrategyType.DEPTH_FIRST_SEARCH,
     ):
         self.width = width
         self.height = height
@@ -199,7 +200,6 @@ class MazeGenerator:
     def generate(
         self, animation: Callable[[int, int], None] | None = None
     ) -> None:
-        stragety_list = [self.backtracking, self.hnk]
         for y in range(self.height):
             row: list[int] = []
             visited: list[bool] = []
