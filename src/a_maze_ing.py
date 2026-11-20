@@ -2,7 +2,6 @@ from mazegen import MazeGenerator
 import display
 from output import output_maze
 import time
-import subprocess
 from prompt import instruction
 from load_config import load_config
 from solver import breadth_first_search
@@ -64,12 +63,8 @@ def main() -> None:
                 answer, solve_path = result
         except Exception:
             print("No valid path to exit")
-        check = subprocess.run(
-            ["make", "check"], capture_output=True, text=True
-        )
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
-        print(check.stdout)
         time.sleep(5.0)
         # break
         config.strategy = config.strategy.next()
