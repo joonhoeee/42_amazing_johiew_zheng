@@ -9,7 +9,7 @@ from load_config import load_config
 
 def main() -> None:
     config = load_config()
-    prompt_status: bool = True
+    prompt_status: bool = False
     animate: bool = True
     delay: float = 0.01
     generator = MazeGenerator(
@@ -52,6 +52,7 @@ def main() -> None:
         print(result.stdout)
         time.sleep(5.0)
         # break
+        config.strategy = config.strategy.next()
         if not prompt_status:
             config.strategy.next()
             continue
