@@ -1,11 +1,13 @@
+from collections.abc import Callable
+
 Coord = tuple[int, int]
 
 
 def get_next_valid_cells(
-        maze: list[list[int]],
-        visited_cells: set[Coord],
-        prev_cells_dict: dict[Coord, Coord],
-        cells_to_check: set[Coord]
+    maze: list[list[int]],
+    visited_cells: set[Coord],
+    prev_cells_dict: dict[Coord, Coord],
+    cells_to_check: set[Coord],
 ) -> set[Coord]:
     """Return valid adjacent cells not blocked by walls or visited.
 
@@ -28,11 +30,12 @@ def get_next_valid_cells(
         maze_wall = maze[current_cell_y][current_cell_x]
         directions = ((0, -1), (1, 0), (0, 1), (-1, 0))
         for i, (dx, dy) in enumerate(directions):
-            next_cell: Coord = (current_cell_x + dx,
-                                current_cell_y + dy)
+            next_cell: Coord = (current_cell_x + dx, current_cell_y + dy)
             # Check if the cell is out of bound
-            if not (0 <= next_cell[0] < maze_width
-                    and 0 <= next_cell[1] < maze_height):
+            if not (
+                0 <= next_cell[0] < maze_width
+                and 0 <= next_cell[1] < maze_height
+            ):
                 continue
 
             # Check if there is wall in between
@@ -53,8 +56,9 @@ def get_next_valid_cells(
 def breadth_first_search(
     entry: Coord,
     exit: Coord,
-    maze: list[list[int]]
-) -> str | None:
+    maze: list[list[int]],
+    animation: Callable[[list[tuple[int, int]]], None] | None = None,
+) -> tuple[str, list[tuple[int, int]]] | None:
     """Algorithm breadth first search used to solve the maze
 
     Args:
@@ -72,18 +76,21 @@ def breadth_first_search(
         maze=maze,
         visited_cells=visited_cells,
         prev_cells_dict=prev_cells_dict,
-        cells_to_check={entry}
+        cells_to_check={entry},
     )
 
     # get a connection from entry to exit
+    to_print: list[tuple[int, int]] = []
     while (exit not in visited_cells) and next_valid_cells:
         last_visited: set[Coord] = next_valid_cells
         next_valid_cells = get_next_valid_cells(
             maze=maze,
             visited_cells=visited_cells,
             prev_cells_dict=prev_cells_dict,
-            cells_to_check=last_visited
+            cells_to_check=last_visited,
         )
+        to_print.extend(sorted(next_valid_cells))
+        animation(to_print) if animation else None
 
     # return None if there is no available path
     if exit not in visited_cells:
@@ -104,8 +111,11 @@ def breadth_first_search(
         (0, 1): "S",
         (-1, 0): "W",
     }
-    return "".join(
+    direction = "".join(
         directions_str[(next_x - curr_x, next_y - curr_y)]
-        for (curr_x, curr_y), (next_x, next_y)
-        in zip(path_to_exit, path_to_exit[1:])
+        for (curr_x, curr_y), (next_x, next_y) in zip(
+            path_to_exit, path_to_exit[1:]
+        )
     )
+
+    return (direction, path_to_exit)

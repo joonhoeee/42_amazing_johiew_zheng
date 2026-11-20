@@ -2,7 +2,8 @@ from mazegen import MazeGenerator
 
 
 def output(
-    maze: MazeGenerator, highlight: tuple[int, int] | None = None
+    maze: MazeGenerator,
+    highlight: list[tuple[int, int]] | None = None,
 ) -> str:
     total_maze: list[str] = []
     color_list: list[int] = [97, 90, 91, 92, 93, 94, 95, 96]
@@ -37,7 +38,7 @@ def output(
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
                     to_print2.append("\033[91m██\033[0m")
-                elif (x, y) == highlight:
+                elif highlight and (x, y) in highlight:
                     to_print2.append("\033[93m██\033[0m")
                 else:
                     to_print2.append("  ")
@@ -49,7 +50,7 @@ def output(
                     to_print2.append("\033[95m██\033[0m")
                 elif (x, y) == maze.entry:
                     to_print2.append("\033[91m██\033[0m")
-                elif (x, y) == highlight:
+                elif highlight and (x, y) in highlight:
                     to_print2.append("\033[93m██\033[0m")
                 else:
                     to_print2.append("  ")
@@ -61,7 +62,7 @@ def output(
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
                     to_print2.append("\033[91m██\033[0m")
-                elif (x, y) == highlight:
+                elif highlight and (x, y) in highlight:
                     to_print2.append("\033[93m██\033[0m")
                 else:
                     to_print2.append("  ")
@@ -73,7 +74,7 @@ def output(
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
                     to_print2.append("\033[91m██\033[0m")
-                elif (x, y) == highlight:
+                elif highlight and (x, y) in highlight:
                     to_print2.append("\033[93m██\033[0m")
                 else:
                     to_print2.append("  ")
