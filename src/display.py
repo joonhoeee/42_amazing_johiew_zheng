@@ -45,7 +45,13 @@ def output(
             elif column & 1 and not column & 8:
                 to_print1.append(f"\033[{color}m██\033[0m")
                 to_print1.append(f"\033[{color}m██\033[0m")
-                to_print2.append(f"\033[{color}m  \033[0m")
+                if highlight and (x, y) in highlight:
+                    if 0 <= (x - 1) and (x - 1, y) in highlight:
+                        to_print2.append("\033[93m██\033[0m")
+                    else:
+                        to_print2.append(f"\033[{color}m  \033[0m")
+                else:
+                    to_print2.append(f"\033[{color}m  \033[0m")
                 if (x, y) == maze.exit:
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
@@ -56,7 +62,13 @@ def output(
                     to_print2.append("  ")
             elif not column & 1 and column & 8:
                 to_print1.append(f"\033[{color}m██\033[0m")
-                to_print1.append(f"\033[{color}m  \033[0m")
+                if highlight and (x, y) in highlight:
+                    if 0 <= (y - 1) and (x, y - 1) in highlight:
+                        to_print1.append("\033[93m██\033[0m")
+                    else:
+                        to_print1.append(f"\033[{color}m  \033[0m")
+                else:
+                    to_print1.append(f"\033[{color}m  \033[0m")
                 to_print2.append(f"\033[{color}m██\033[0m")
                 if (x, y) == maze.exit:
                     to_print2.append("\033[92m██\033[0m")
@@ -68,8 +80,20 @@ def output(
                     to_print2.append("  ")
             else:
                 to_print1.append(f"\033[{color}m██\033[0m")
-                to_print1.append("  ")
-                to_print2.append("  ")
+                if highlight and (x, y) in highlight:
+                    if 0 <= (y - 1) and (x, y - 1) in highlight:
+                        to_print1.append("\033[93m██\033[0m")
+                    else:
+                        to_print1.append(f"\033[{color}m  \033[0m")
+                else:
+                    to_print1.append(f"\033[{color}m  \033[0m")
+                if highlight and (x, y) in highlight:
+                    if 0 <= (x - 1) and (x - 1, y) in highlight:
+                        to_print2.append("\033[93m██\033[0m")
+                    else:
+                        to_print2.append(f"\033[{color}m  \033[0m")
+                else:
+                    to_print2.append(f"\033[{color}m  \033[0m")
                 if (x, y) == maze.exit:
                     to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:

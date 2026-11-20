@@ -73,6 +73,7 @@ def breadth_first_search(
 
     prev_cells_dict: dict[Coord, Coord] = {}
     visited_cells: set[Coord] = {entry}
+    to_print: list[tuple[int, int]] = []
     next_valid_cells: set[Coord] = get_next_valid_cells(
         maze=maze,
         visited_cells=visited_cells,
@@ -80,8 +81,10 @@ def breadth_first_search(
         cells_to_check={entry},
     )
 
+    to_print.extend(sorted(next_valid_cells))
+    animation(to_print) if animation else None
+
     # get a connection from entry to exit
-    to_print: list[tuple[int, int]] = []
     while (exit not in visited_cells) and next_valid_cells:
         last_visited: set[Coord] = next_valid_cells
         next_valid_cells = get_next_valid_cells(
@@ -90,6 +93,7 @@ def breadth_first_search(
             prev_cells_dict=prev_cells_dict,
             cells_to_check=last_visited,
         )
+        to_print.append(entry)
         to_print.extend(sorted(next_valid_cells))
         animation(to_print) if animation else None
 
