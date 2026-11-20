@@ -47,7 +47,7 @@ def output(
                 to_print1.append(f"\033[{color}m██\033[0m")
                 to_print2.append(f"\033[{color}m  \033[0m")
                 if (x, y) == maze.exit:
-                    to_print2.append("\033[95m██\033[0m")
+                    to_print2.append("\033[92m██\033[0m")
                 elif (x, y) == maze.entry:
                     to_print2.append("\033[91m██\033[0m")
                 elif highlight and (x, y) in highlight:

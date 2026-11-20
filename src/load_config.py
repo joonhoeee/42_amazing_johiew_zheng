@@ -21,8 +21,8 @@ class Config(BaseModel):
     """
 
     # Required attributes
-    width: int = Field(ge=2, le=50)
-    height: int = Field(ge=2, le=50)
+    width: int = Field(ge=2, le=100)
+    height: int = Field(ge=2, le=100)
     entry: tuple[int, int]
     exit: tuple[int, int]
     output_file: str = Field(min_length=4, max_length=20)

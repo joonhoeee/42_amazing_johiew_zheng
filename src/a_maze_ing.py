@@ -67,6 +67,7 @@ def main() -> None:
         check = subprocess.run(
             ["make", "check"], capture_output=True, text=True
         )
+        print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
         print(check.stdout)
         time.sleep(5.0)
