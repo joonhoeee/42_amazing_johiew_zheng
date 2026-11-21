@@ -7,12 +7,20 @@ from load_config import load_config
 from solver import breadth_first_search
 import random
 
+clear_reset: str = '\033[2J\033[H", end="'
+
 
 def main() -> None:
+
+    def my_draw(highlight: list[tuple[int, int]]) -> None:
+        frame = display.output(generator, highlight=highlight)
+        print("\033[H" + frame, end="", flush=True)
+        time.sleep(delay)
+
     config = load_config()
     prompt_status: bool = False
     animate: bool = True
-    delay: float = 0.01
+    delay: float = 0.05
     generator = MazeGenerator(
         width=config.width,
         height=config.height,
@@ -23,11 +31,6 @@ def main() -> None:
         perfect=config.perfect,
         strategy=config.strategy,
     )
-
-    def my_draw(highlight: list[tuple[int, int]]) -> None:
-        frame = display.output(generator, highlight=highlight)
-        print("\033[H" + frame, end="", flush=True)
-        time.sleep(delay)
 
     while True:
         generator = MazeGenerator(
@@ -40,7 +43,9 @@ def main() -> None:
             perfect=config.perfect,
             strategy=config.strategy,
         )
-        print("\033[2J\033[H", end="")
+
+        print(clear_reset)
+
         if animate:
             generator.generate(my_draw)
         else:
