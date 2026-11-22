@@ -1,11 +1,11 @@
-from mazegen import MazeGenerator
-import display
-from output import output_maze
-import time
-from prompt import instruction
-from load_config import load_config
-from solver import breadth_first_search
+from mazegen_pkg.mazegen import MazeGenerator
+from src import display
+from src.output import output_maze
+from src.prompt import instruction
+from src.load_config import load_config
+from mazegen_pkg.mazegen.solver import breadth_first_search
 import random
+import time
 
 clear_reset: str = '\033[2J\033[H", end="'
 

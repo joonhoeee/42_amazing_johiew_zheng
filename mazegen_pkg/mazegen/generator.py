@@ -1,7 +1,7 @@
 from collections.abc import Callable
 import math
 import random
-from header_file import StrategyType
+from .header_file import StrategyType
 
 
 class MazeGenerator:

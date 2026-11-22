@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ValidationError, model_validator
 import sys
 from typing import Any
-from header_file import StrategyType
+from mazegen_pkg.mazegen.header_file import StrategyType
 
 
 class Config(BaseModel):
@@ -21,7 +21,7 @@ class Config(BaseModel):
     """
 
     # Required attributes
-    width: int = Field(ge=2, le=100)
+    width: int = Field(ge=2, le=200)
     height: int = Field(ge=2, le=100)
     entry: tuple[int, int]
     exit: tuple[int, int]

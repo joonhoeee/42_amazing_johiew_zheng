@@ -1,4 +1,4 @@
-from mazegen import MazeGenerator
+from mazegen_pkg.mazegen.generator import MazeGenerator
 
 
 def output_maze(maze: MazeGenerator, directions: str | None) -> None:

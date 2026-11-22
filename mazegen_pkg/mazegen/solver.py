@@ -8,7 +8,7 @@ def get_next_valid_cells(
     visited_cells: set[Coord],
     prev_cells_dict: dict[Coord, Coord],
     cells_to_check: set[Coord],
-    animation: Callable[[list[tuple[int, int]]], None] | None = None
+    animation: Callable[[list[tuple[int, int]]], None] | None = None,
 ) -> set[Coord]:
     """Return valid adjacent cells not blocked by walls or visited.
 
@@ -31,8 +31,7 @@ def get_next_valid_cells(
         maze_wall = maze[current_cell_y][current_cell_x]
         direction_offset = ((0, -1), (1, 0), (0, 1), (-1, 0))
         for i, (dx, dy) in enumerate(direction_offset):
-            next_cell: Coord = (current_cell_x + dx,
-                                current_cell_y + dy)
+            next_cell: Coord = (current_cell_x + dx, current_cell_y + dy)
             # Check if the cell is out of bound
             if not (
                 0 <= next_cell[0] < maze_width
@@ -82,7 +81,7 @@ def breadth_first_search(
         visited_cells=visited_cells,
         prev_cells_dict=prev_cells_dict,
         cells_to_check={entry},
-        animation=animation
+        animation=animation,
     )
 
     # to_print.extend(sorted(next_valid_cells))
@@ -96,7 +95,7 @@ def breadth_first_search(
             visited_cells=visited_cells,
             prev_cells_dict=prev_cells_dict,
             cells_to_check=last_visited,
-            animation=animation
+            animation=animation,
         )
         # to_print.append(entry)
         # to_print.extend(sorted(next_valid_cells))
@@ -123,8 +122,9 @@ def breadth_first_search(
     }
     direction_str: str = "".join(
         direction_str_by_offset[(next_x - curr_x, next_y - curr_y)]
-        for (curr_x, curr_y), (next_x, next_y)
-        in zip(path_to_exit, path_to_exit[1:])
+        for (curr_x, curr_y), (next_x, next_y) in zip(
+            path_to_exit, path_to_exit[1:]
+        )
     )
 
     return (direction_str, path_to_exit)
