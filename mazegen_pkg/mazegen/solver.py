@@ -128,3 +128,108 @@ def breadth_first_search(
     )
 
     return (direction_str, path_to_exit)
+
+
+def two_way_breadth_first_search(
+    entry: Coord,
+    exit: Coord,
+    maze: list[list[int]],
+    animation: Callable[[list[tuple[int, int]]], None] | None = None,
+) -> tuple[str, list[Coord]] | None:
+    """Algorithm using two-way, from both entry and exit breadth first search
+    to solve the maze
+
+    Args:
+        entry: `(x, y)` coordinates of the maze entry.
+        exit: `(x, y)` coordinates of the maze exit.
+        maze: 2D-list of the wall-condition of each coordinates.
+
+    Return:
+        A string of directions for the shortest path from entry to exit
+    """
+    if entry == exit:
+        return "", [entry]
+
+    prev_cells_dict_from_entry: dict[Coord, Coord] = {}
+    prev_cells_dict_from_exit: dict[Coord, Coord] = {}
+    visited_cells_from_entry: set[Coord] = {entry}
+    visited_cells_from_exit: set[Coord] = {exit}
+
+    next_valid_cells_from_entry: set[Coord] = get_next_valid_cells(
+        maze=maze,
+        visited_cells=visited_cells_from_entry,
+        prev_cells_dict=prev_cells_dict_from_entry,
+        cells_to_check={entry},
+        animation=animation
+    )
+    next_valid_cells_from_exit: set[Coord] = get_next_valid_cells(
+        maze=maze,
+        visited_cells=visited_cells_from_exit,
+        prev_cells_dict=prev_cells_dict_from_exit,
+        cells_to_check={exit},
+        animation=animation
+    )
+
+    meet: Coord | None = None
+    while (next_valid_cells_from_entry and
+           next_valid_cells_from_exit and meet is None):
+        last_visited_from_entry: set[Coord] = next_valid_cells_from_entry
+        next_valid_cells_from_entry = get_next_valid_cells(
+            maze=maze,
+            visited_cells=visited_cells_from_entry,
+            prev_cells_dict=prev_cells_dict_from_entry,
+            cells_to_check=last_visited_from_entry,
+            animation=animation
+        )
+        meet = next(
+            (cell for cell in visited_cells_from_entry
+             if cell in visited_cells_from_exit),
+            None
+        )
+
+        if meet is None:
+            last_visited_from_exit: set[Coord] = next_valid_cells_from_exit
+            next_valid_cells_from_exit = get_next_valid_cells(
+                maze=maze,
+                visited_cells=visited_cells_from_exit,
+                prev_cells_dict=prev_cells_dict_from_exit,
+                cells_to_check=last_visited_from_exit,
+                animation=animation
+            )
+            meet = next(
+                (cell for cell in visited_cells_from_entry
+                 if cell in visited_cells_from_exit),
+                None
+            )
+
+    if meet is None:
+        return None
+
+    path_from_entry: list[Coord] = [meet]
+    current_cell: Coord = meet
+    while current_cell != entry:
+        current_cell = prev_cells_dict_from_entry[current_cell]
+        path_from_entry.append(current_cell)
+    path_from_entry = list(reversed(path_from_entry))
+
+    path_from_exit: list[Coord] = [meet]
+    current_cell = meet
+    while current_cell != exit:
+        current_cell = prev_cells_dict_from_exit[current_cell]
+        path_from_exit.append(current_cell)
+
+    path_from_entry.extend(path_from_exit[1:])
+
+    direction_str_by_offset = {
+        (0, -1): "N",
+        (1, 0): "E",
+        (0, 1): "S",
+        (-1, 0): "W",
+    }
+    direction_str: str = "".join(
+        direction_str_by_offset[(next_x - curr_x, next_y - curr_y)]
+        for (curr_x, curr_y), (next_x, next_y)
+        in zip(path_from_entry, path_from_entry[1:])
+    )
+
+    return (direction_str, path_from_entry)
