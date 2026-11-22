@@ -5,3 +5,4 @@ old
 maze_analyzer.py
 output_maze*
 *.pdf
+mazegen.egg-info

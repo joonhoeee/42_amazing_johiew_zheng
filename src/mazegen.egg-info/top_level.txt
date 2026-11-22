@@ -1,5 +1,0 @@
-__init__
-display
-load_config
-output
-prompt
