@@ -4,3 +4,4 @@ __pycache__
 old
 maze_analyzer.py
 output_maze*
+*.pdf
