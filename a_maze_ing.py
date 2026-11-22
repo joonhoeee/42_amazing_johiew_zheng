@@ -1,9 +1,9 @@
-from mazegen_pkg.mazegen import MazeGenerator
+from mazegen_pkg.src.mazegen import MazeGenerator
 from src import display
 from src.output import output_maze
 from src.prompt import instruction
 from src.load_config import load_config
-from mazegen_pkg.mazegen.solver import breadth_first_search
+from mazegen_pkg.src.mazegen.solver import breadth_first_search
 import random
 import time
 

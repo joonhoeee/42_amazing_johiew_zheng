@@ -41,6 +41,9 @@ clean:
 		-o -name '*.egg-info' \) -exec rm -rf {} +
 	rm -rf build dist
 
+build:
+	uv build mazegen_pkg --out-dir .
+
 fix:
 	uvx ruff format --line-length 79 src
 	uvx ruff check --fix --select E,W,F src

@@ -1,4 +1,4 @@
-import mazegen_pkg.mazegen as mazegen
+import mazegen_pkg.src.mazegen as mazegen
 
 
 def output(

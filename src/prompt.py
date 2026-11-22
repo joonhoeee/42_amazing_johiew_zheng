@@ -1,5 +1,5 @@
 import sys
-from mazegen_pkg.mazegen.generator import MazeGenerator
+from mazegen_pkg.src.mazegen.generator import MazeGenerator
 import random
 from src import display
 from src.load_config import StrategyType
