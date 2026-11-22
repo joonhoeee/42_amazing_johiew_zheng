@@ -10,18 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE.md"]
-dependencies = [
-    "pydantic>=2.14.3",
-    "pydantic-settings>=2.15.0",
-]
+dependencies = []
 
-[dependency-groups]
-dev = [
-    "flake8>=7.4.1",
-    "mypy>=2.4.1",
-]
-
-[tool.mypy]
-mypy_path = "src"
-explicit_package_bases = true
-exclude = ['\.venv/', 'build/', 'dist/']
+[tool.setuptools.packages.find]
+where = ["src"]

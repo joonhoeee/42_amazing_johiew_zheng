@@ -20,7 +20,7 @@
 #installed mypy, flake8, pydantic
 
 install:
-	command -v uv > /dev/null 2>&1 || python -m pipx install uv
+	command -v uv > /dev/null 2>&1 || python3 -m pipx install uv
 	uv sync
 
 run:
@@ -30,7 +30,7 @@ debug:
 	uv run python -m pdb a_maze_ing.py config.txt
 
 lint:
-	uv run flake8 . 
+	uv run flake8 .
 	uv run mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs \
 	--check-untyped-defs
 

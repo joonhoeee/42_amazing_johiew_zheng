@@ -6,6 +6,4 @@ License-Expression: MIT
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 License-File: LICENSE.md
-Requires-Dist: pydantic>=2.14.3
-Requires-Dist: pydantic-settings>=2.15.0
 Dynamic: license-file
