@@ -1,6 +1,7 @@
 import sys
 from .generator import MazeGenerator
 from . import display
+from .header_file import Colour42
 
 
 def instruction(
@@ -46,7 +47,9 @@ def instruction(
                 print(display.output(maze, solve_path))
             elif user_input1 == "2":
                 print(f"\033[{maze.height * 2 + 5};1H\033[J", end="")
-                maze.color_42 = int(input("Color: "))
+                text: str = input("Color (red / green / yellow / blue"
+                                  " white / cyan / purple): ")
+                maze.color_42 = Colour42[text.strip().upper()].value
                 print("\033[2J\033[H", end="")
                 print(display.output(maze, solve_path))
             elif user_input1 == "3":

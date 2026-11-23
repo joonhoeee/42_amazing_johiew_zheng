@@ -1,6 +1,7 @@
 from collections.abc import Callable
 import math
 import random
+import sys
 from .header_file import StrategyType
 
 
@@ -36,6 +37,18 @@ class MazeGenerator:
     def reinitialize(self) -> None:
         self.maze = []
         self.visited = []
+
+    def check_entry_exit(self) -> None:
+        try:
+            ex, ey = self.exit
+            sx, sy = self.entry
+            if (ey, ex) in self.cells_42:
+                raise Exception('Exit cannot overlap 42.')
+            if (sy, sx) in self.cells_42:
+                raise Exception('Entry cannot overlap 42.')
+        except Exception as e:
+            print(e)
+            sys.exit()
 
     def pattern_42(self) -> None:
         x: int = round(self.width / 2 - 1) - 3
@@ -207,6 +220,7 @@ class MazeGenerator:
     ) -> None:
         self.reinitialize()
         self.rng = random.Random(self.seed)
+
         for y in range(self.height):
             row: list[int] = []
             visited: list[bool] = []
@@ -217,6 +231,7 @@ class MazeGenerator:
             self.visited.append(visited)
         if self.width > 8 and self.height > 6:
             self.pattern_42()
+            self.check_entry_exit()
         if self.strategy == StrategyType.DEPTH_FIRST_SEARCH:
             self.backtracking(animation)
         elif self.strategy == StrategyType.HUNT_AND_KILL:

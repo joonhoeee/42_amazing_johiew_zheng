@@ -41,6 +41,7 @@ class Config(BaseModel):
                 f"Entry {self.entry} must be within width={self.width} "
                 f"and height={self.height}"
             )
+        
         return self
 
     @model_validator(mode="after")

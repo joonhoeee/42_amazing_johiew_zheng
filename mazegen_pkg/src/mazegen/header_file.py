@@ -11,3 +11,16 @@ class StrategyType(Enum):
         strategies = list(self.__class__)
         next_index = (strategies.index(self) + 1) % len(strategies)
         return strategies[next_index]
+
+
+class Colour42(Enum):
+    """Enumerator for cell 42 colours"""
+
+    RED = 91
+    GREEN = 92
+    YELLOW = 93
+    BLUE = 94
+    BLACK = 90
+    PURPLE = 95
+    CYAN = 96
+    WHITE = 97

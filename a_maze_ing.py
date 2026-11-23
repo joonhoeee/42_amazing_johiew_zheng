@@ -6,8 +6,6 @@ from mazegen.load_config import load_config
 from mazegen.solver import breadth_first_search
 import time
 
-clear_reset: str = '\033[2J\033[H", end="'
-
 
 def main() -> None:
 
@@ -32,7 +30,7 @@ def main() -> None:
     )
 
     while True:
-        print(clear_reset)
+        print("\033[2J\033[H", end="")
 
         if animate:
             generator.generate(my_draw)
