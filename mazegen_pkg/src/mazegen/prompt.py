@@ -9,6 +9,8 @@ def instruction(
     solve_path: list[tuple[int, int]]
 ) -> bool:
 
+    show_path: bool = True
+
     while True:
         try:
             print(f"\033[{maze.height * 2 + 2};1H\033[J", end="")
@@ -22,7 +24,7 @@ def instruction(
                 "(4) Chg MazeGen algo (5) Chg maze's seed 0-9999 "
                 "(6) On/off animation"
                 " (r) Gen random seed (Enter) Run with new settings "
-                "(q) Exit"
+                "(s) On/Off path (q) Exit"
             )
             print(f"\033[{maze.height * 2 + 4};1H\033[J", end="")
             user_input1: str = input("Input: ")
@@ -30,6 +32,14 @@ def instruction(
                 sys.exit()
             elif user_input1 == "r":
                 maze.seed = maze.rng.randint(0, 9999)
+            elif user_input1 == "s":
+                print("\033[2J\033[H", end="")
+                if show_path:
+                    print(display.output(maze))
+                    show_path = False
+                else:
+                    print(display.output(maze, solve_path))
+                    show_path = True
             elif user_input1 == "1":
                 maze.color = (maze.color + 1) % 8
                 print("\033[2J\033[H", end="")
