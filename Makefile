@@ -45,8 +45,8 @@ build:
 	uv build mazegen_pkg --out-dir .
 
 fix:
-	uvx ruff format --line-length 79 src
-	uvx ruff check --fix --select E,W,F src
+	uvx ruff format --line-length 79 mazegen_pkg
+	uvx ruff check --fix --select E,W,F mazegen_pkg
 
 check:
 	python3 maze_analyzer.py output_maze.txt

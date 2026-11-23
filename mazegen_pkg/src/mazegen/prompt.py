@@ -1,8 +1,8 @@
 import sys
-from mazegen_pkg.src.mazegen.generator import MazeGenerator
+from .generator import MazeGenerator
 import random
-from src import display
-from src.load_config import StrategyType
+from . import display
+from .load_config import StrategyType
 
 
 def instruction(

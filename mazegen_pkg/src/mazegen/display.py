@@ -1,8 +1,8 @@
-import mazegen_pkg.src.mazegen as mazegen
+from .generator import MazeGenerator
 
 
 def output(
-    maze: mazegen.MazeGenerator,
+    maze: MazeGenerator,
     highlight: list[tuple[int, int]] | None = None,
 ) -> str:
     total_maze: list[str] = []

@@ -160,31 +160,37 @@ def two_way_breadth_first_search(
         visited_cells=visited_cells_from_entry,
         prev_cells_dict=prev_cells_dict_from_entry,
         cells_to_check={entry},
-        animation=animation
+        animation=animation,
     )
     next_valid_cells_from_exit: set[Coord] = get_next_valid_cells(
         maze=maze,
         visited_cells=visited_cells_from_exit,
         prev_cells_dict=prev_cells_dict_from_exit,
         cells_to_check={exit},
-        animation=animation
+        animation=animation,
     )
 
     meet: Coord | None = None
-    while (next_valid_cells_from_entry and
-           next_valid_cells_from_exit and meet is None):
+    while (
+        next_valid_cells_from_entry
+        and next_valid_cells_from_exit
+        and meet is None
+    ):
         last_visited_from_entry: set[Coord] = next_valid_cells_from_entry
         next_valid_cells_from_entry = get_next_valid_cells(
             maze=maze,
             visited_cells=visited_cells_from_entry,
             prev_cells_dict=prev_cells_dict_from_entry,
             cells_to_check=last_visited_from_entry,
-            animation=animation
+            animation=animation,
         )
         meet = next(
-            (cell for cell in visited_cells_from_entry
-             if cell in visited_cells_from_exit),
-            None
+            (
+                cell
+                for cell in visited_cells_from_entry
+                if cell in visited_cells_from_exit
+            ),
+            None,
         )
 
         if meet is None:
@@ -194,12 +200,15 @@ def two_way_breadth_first_search(
                 visited_cells=visited_cells_from_exit,
                 prev_cells_dict=prev_cells_dict_from_exit,
                 cells_to_check=last_visited_from_exit,
-                animation=animation
+                animation=animation,
             )
             meet = next(
-                (cell for cell in visited_cells_from_entry
-                 if cell in visited_cells_from_exit),
-                None
+                (
+                    cell
+                    for cell in visited_cells_from_entry
+                    if cell in visited_cells_from_exit
+                ),
+                None,
             )
 
     if meet is None:
@@ -228,8 +237,9 @@ def two_way_breadth_first_search(
     }
     direction_str: str = "".join(
         direction_str_by_offset[(next_x - curr_x, next_y - curr_y)]
-        for (curr_x, curr_y), (next_x, next_y)
-        in zip(path_from_entry, path_from_entry[1:])
+        for (curr_x, curr_y), (next_x, next_y) in zip(
+            path_from_entry, path_from_entry[1:]
+        )
     )
 
     return (direction_str, path_from_entry)

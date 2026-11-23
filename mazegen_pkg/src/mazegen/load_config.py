@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ValidationError, model_validator
 import sys
 from typing import Any
-from mazegen_pkg.src.mazegen.header_file import StrategyType
+from mazegen.header_file import StrategyType
 
 
 class Config(BaseModel):
