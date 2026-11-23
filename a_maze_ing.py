@@ -33,17 +33,6 @@ def main() -> None:
     )
 
     while True:
-        # generator = MazeGenerator(
-        #     width=config.width,
-        #     height=config.height,
-        #     entry=config.entry,
-        #     exit=config.exit,
-        #     output_file=config.output_file,
-        #     seed=config.seed,
-        #     perfect=config.perfect,
-        #     strategy=config.strategy,
-        # )
-
         print(clear_reset)
 
         if animate:
@@ -71,12 +60,12 @@ def main() -> None:
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
 
-        if not prompt_status:
-            config.strategy.next()
-            config.seed = random.randint(0, 9999)
-            config.perfect = random.choice([True, False])
-            time.sleep(5.0)
-            continue
+        # if not prompt_status:
+        #     config.strategy.next()
+        #     config.seed = random.randint(0, 9999)
+        #     config.perfect = random.choice([True, False])
+        #     time.sleep(5.0)
+        #     continue
         if prompt_status:
             (animate
              ) = instruction(

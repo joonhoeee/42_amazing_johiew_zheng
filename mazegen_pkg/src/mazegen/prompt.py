@@ -1,7 +1,6 @@
 import sys
 from .generator import MazeGenerator
 from . import display
-from .load_config import StrategyType
 
 
 def instruction(
@@ -22,14 +21,12 @@ def instruction(
                 "(1) Wall colour (2) 42's colour (3) Chg maze type "
                 "(4) Chg MazeGen algo (5) Chg maze's seed 0-9999 "
                 "(6) On/off animation"
-                " (Enter) Run with new settings "
-                "(r) Gen random seed (q) Exit"
+                " (r) Gen random seed (Enter) Run with new settings "
+                "(q) Exit"
             )
             print(f"\033[{maze.height * 2 + 4};1H\033[J", end="")
             user_input1: str = input("Input: ")
-            if not user_input1:
-                break
-            elif user_input1 == "q":
+            if user_input1 == "q":
                 sys.exit()
             elif user_input1 == "r":
                 maze.seed = maze.rng.randint(0, 9999)

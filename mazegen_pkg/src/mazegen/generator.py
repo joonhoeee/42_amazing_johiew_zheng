@@ -206,6 +206,7 @@ class MazeGenerator:
         self, animation: Callable[[list[tuple[int, int]]], None] | None = None
     ) -> None:
         self.reinitialize()
+        self.rng = random.Random(self.seed)
         for y in range(self.height):
             row: list[int] = []
             visited: list[bool] = []
