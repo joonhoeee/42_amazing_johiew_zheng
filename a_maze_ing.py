@@ -4,7 +4,6 @@ from mazegen.output import output_maze
 from mazegen.prompt import instruction
 from mazegen.load_config import load_config
 from mazegen.solver import breadth_first_search
-import random
 import time
 
 clear_reset: str = '\033[2J\033[H", end="'
