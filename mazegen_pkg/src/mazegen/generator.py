@@ -33,6 +33,10 @@ class MazeGenerator:
         self.color_42 = color_42
         self.strategy = strategy
 
+    def reinitialize(self) -> None:
+        self.maze = []
+        self.visited = []
+
     def pattern_42(self) -> None:
         x: int = round(self.width / 2 - 1) - 3
         y: int = math.ceil(self.height / 2 - 1) - 2
@@ -201,6 +205,7 @@ class MazeGenerator:
     def generate(
         self, animation: Callable[[list[tuple[int, int]]], None] | None = None
     ) -> None:
+        self.reinitialize()
         for y in range(self.height):
             row: list[int] = []
             visited: list[bool] = []

@@ -18,8 +18,8 @@ def main() -> None:
         time.sleep(delay)
 
     config = load_config()
-    prompt_status: bool = False
-    animate: bool = True
+    prompt_status: bool = True
+    animate: bool = False
     delay: float = 0.01
     generator = MazeGenerator(
         width=config.width,
@@ -33,16 +33,16 @@ def main() -> None:
     )
 
     while True:
-        generator = MazeGenerator(
-            width=config.width,
-            height=config.height,
-            entry=config.entry,
-            exit=config.exit,
-            output_file=config.output_file,
-            seed=config.seed,
-            perfect=config.perfect,
-            strategy=config.strategy,
-        )
+        # generator = MazeGenerator(
+        #     width=config.width,
+        #     height=config.height,
+        #     entry=config.entry,
+        #     exit=config.exit,
+        #     output_file=config.output_file,
+        #     seed=config.seed,
+        #     perfect=config.perfect,
+        #     strategy=config.strategy,
+        # )
 
         print(clear_reset)
 
@@ -70,17 +70,17 @@ def main() -> None:
             print("No valid path to exit")
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
-        time.sleep(5.0)
-        # break
-        config.strategy = config.strategy.next()
+
         if not prompt_status:
             config.strategy.next()
             config.seed = random.randint(0, 9999)
             config.perfect = random.choice([True, False])
+            time.sleep(5.0)
             continue
         if prompt_status:
-            config.seed, config.strategy, config.perfect = instruction(
-                generator, config.seed, config.strategy, config.perfect
+            (animate
+             ) = instruction(
+                generator, animate, solve_path
             )
 
 
