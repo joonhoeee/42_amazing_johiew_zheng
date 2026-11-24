@@ -8,6 +8,7 @@ def get_next_valid_cells(
     visited_cells: set[Coord],
     prev_cells_dict: dict[Coord, Coord],
     cells_to_check: set[Coord],
+    to_print: list[tuple[int, int]],
     animation: Callable[[list[tuple[int, int]]], None] | None = None,
 ) -> set[Coord]:
     """Return valid adjacent cells not blocked by walls or visited.
@@ -51,7 +52,8 @@ def get_next_valid_cells(
             visited_cells.add(next_cell)
             prev_cells_dict[next_cell] = current_cell
 
-            animation(sorted(visited_cells)) if animation else None
+            to_print.append(next_cell)
+            animation(to_print) if animation else None
 
     return next_valid_cells
 
@@ -75,7 +77,7 @@ def breadth_first_search(
 
     prev_cells_dict: dict[Coord, Coord] = {}
     visited_cells: set[Coord] = {entry}
-    # to_print: list[tuple[int, int]] = []
+    to_print: list[tuple[int, int]] = []
     next_valid_cells: set[Coord] = get_next_valid_cells(
         maze=maze,
         visited_cells=visited_cells,
@@ -96,10 +98,8 @@ def breadth_first_search(
             prev_cells_dict=prev_cells_dict,
             cells_to_check=last_visited,
             animation=animation,
+            to_print=to_print
         )
-        # to_print.append(entry)
-        # to_print.extend(sorted(next_valid_cells))
-        # animation(to_print) if animation else None
 
     # return None if there is no available path
     if exit not in visited_cells:
@@ -154,6 +154,7 @@ def two_way_breadth_first_search(
     prev_cells_dict_from_exit: dict[Coord, Coord] = {}
     visited_cells_from_entry: set[Coord] = {entry}
     visited_cells_from_exit: set[Coord] = {exit}
+    to_print: list[tuple[int, int]] = [entry, exit]
 
     next_valid_cells_from_entry: set[Coord] = get_next_valid_cells(
         maze=maze,
@@ -161,6 +162,7 @@ def two_way_breadth_first_search(
         prev_cells_dict=prev_cells_dict_from_entry,
         cells_to_check={entry},
         animation=animation,
+        to_print=to_print
     )
     next_valid_cells_from_exit: set[Coord] = get_next_valid_cells(
         maze=maze,
@@ -168,6 +170,7 @@ def two_way_breadth_first_search(
         prev_cells_dict=prev_cells_dict_from_exit,
         cells_to_check={exit},
         animation=animation,
+        to_print=to_print
     )
 
     meet: Coord | None = None
@@ -183,6 +186,7 @@ def two_way_breadth_first_search(
             prev_cells_dict=prev_cells_dict_from_entry,
             cells_to_check=last_visited_from_entry,
             animation=animation,
+            to_print=to_print
         )
         meet = next(
             (
@@ -201,6 +205,7 @@ def two_way_breadth_first_search(
                 prev_cells_dict=prev_cells_dict_from_exit,
                 cells_to_check=last_visited_from_exit,
                 animation=animation,
+                to_print=to_print
             )
             meet = next(
                 (
