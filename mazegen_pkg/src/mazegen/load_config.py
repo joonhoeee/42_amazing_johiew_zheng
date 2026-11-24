@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field, ValidationError, model_validator
 import sys
-from typing import Any
 from mazegen.header_file import StrategyType
 
 
@@ -41,7 +40,6 @@ class Config(BaseModel):
                 f"Entry {self.entry} must be within width={self.width} "
                 f"and height={self.height}"
             )
-        
         return self
 
     @model_validator(mode="after")
@@ -98,34 +96,36 @@ def load_config() -> Config:
         with open("config.txt") as fd:
             file_content = fd.read().splitlines()
         file_content = remove_comments(file_content)
-        config_dict: dict[str, Any] = {}
+        config_dict: dict[str, str] = {}
         for line in file_content:
             key, value = line.split("=", maxsplit=1)
             config_dict[key.strip()] = value.strip()
 
-        config = Config(
-            width=config_dict["WIDTH"],
-            height=config_dict["HEIGHT"],
-            entry=config_dict["ENTRY"].split(","),
-            exit=config_dict["EXIT"].split(","),
-            output_file=config_dict["OUTPUT_FILE"],
-            perfect=config_dict["PERFECT"],
-            seed=int(config_dict.get("SEED"))
-            if config_dict.get("SEED")
-            else 42,
-            strategy=StrategyType(config_dict.get("STRATEGY"))
-            if config_dict.get("STRATEGY")
-            else StrategyType.DEPTH_FIRST_SEARCH,
+        config_values: dict[str, object] = {
+            "width": config_dict["WIDTH"],
+            "height": config_dict["HEIGHT"],
+            "entry": config_dict["ENTRY"].split(","),
+            "exit": config_dict["EXIT"].split(","),
+            "output_file": config_dict["OUTPUT_FILE"],
+            "perfect": config_dict["PERFECT"],
+        }
+        if config_dict.get("SEED"):
+            config_values["seed"] = config_dict["SEED"]
+        if config_dict.get("STRATEGY"):
+            config_values["strategy"] = config_dict["STRATEGY"]
+
+        config = Config.model_validate(config_values)
+    except FileNotFoundError as file_error:
+        print(
+            f"File Not Found, {file_error.strerror}: '{file_error.filename}'"
         )
-    except FileNotFoundError as error:
-        print(f"File Not Found, {error.strerror}: '{error.filename}'")
         sys.exit(1)
-    except ValidationError as error_list:
-        for error in error_list.errors():
-            if error["loc"]:
-                error_type = str(error["loc"][0])
+    except ValidationError as validation_error:
+        for detail in validation_error.errors():
+            if detail["loc"]:
+                error_type = str(detail["loc"][0])
                 print(f"{error_type.capitalize()}-", end="")
-            msg = error["msg"].removeprefix("Value error,")
+            msg = detail["msg"].removeprefix("Value error,")
             print(msg)
             sys.exit(1)
     return config

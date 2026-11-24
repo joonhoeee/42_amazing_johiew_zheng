@@ -1,3 +1,5 @@
+"""Provide interactive controls for maze settings and display options."""
+
 import sys
 from .generator import MazeGenerator
 from . import display
@@ -9,6 +11,20 @@ def instruction(
     animate: bool,
     solve_path: list[tuple[int, int]]
 ) -> bool:
+    """Prompt the user to adjust settings, redraw the maze, or quit.
+
+    The prompt can toggle maze type, generation strategy, animation, and
+    solution visibility; update the seed and terminal colours; or return to
+    the caller to generate another maze.
+
+    Args:
+        maze: Generated maze whose settings may be changed.
+        animate: Current animation setting.
+        solve_path: Solution cells as ``(x, y)`` coordinates.
+
+    Returns:
+        The possibly updated animation setting.
+    """
 
     show_path: bool = True
 

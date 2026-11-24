@@ -1,7 +1,20 @@
+"""Write a maze grid and its endpoints in the project's text format."""
+
 from .generator import MazeGenerator
 
 
 def output_maze(maze: MazeGenerator, directions: str | None) -> None:
+    """Write the maze and endpoint coordinates to its configured output file.
+
+    Each cell is written as one lowercase hexadecimal digit encoding its
+    closed walls. If ``directions`` is provided, it is appended after the
+    entry and exit coordinates as a sequence of direction letters.
+
+    Args:
+        maze: Generated maze, endpoints, and destination path.
+        directions: Optional route string using ``N``, ``E``, ``S``, and
+            ``W``.
+    """
     with open(f"{maze.output_file}", "w") as fd:
         for y in range(maze.height):
             output: list[str] = []

@@ -3,7 +3,6 @@ from mazegen import display
 from mazegen.output import output_maze
 from mazegen.prompt import instruction
 from mazegen.load_config import load_config
-from mazegen.solver import breadth_first_search
 from mazegen.solver import two_way_breadth_first_search
 import time
 import random

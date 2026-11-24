@@ -1,3 +1,5 @@
+"""Render a maze as a coloured, block-character terminal drawing."""
+
 from .generator import MazeGenerator
 
 
@@ -5,6 +7,16 @@ def output(
     maze: MazeGenerator,
     highlight: list[tuple[int, int]] | None = None,
 ) -> str:
+    """Return the terminal rendering of a maze.
+
+    Args:
+        maze: Generated maze and display settings.
+        highlight: Optional ``(x, y)`` coordinates to highlight, such as a
+            solution path.
+
+    Returns:
+        A string containing the maze drawing and ANSI colour sequences.
+    """
     total_maze: list[str] = []
     color_list: list[int] = [97, 90, 91, 92, 93, 94, 95, 96]
     color: int = color_list[maze.color]
