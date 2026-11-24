@@ -4,7 +4,9 @@ from mazegen.output import output_maze
 from mazegen.prompt import instruction
 from mazegen.load_config import load_config
 from mazegen.solver import breadth_first_search
+from mazegen.solver import two_way_breadth_first_search
 import time
+import random
 
 
 def main() -> None:
@@ -39,11 +41,11 @@ def main() -> None:
 
         answer: str | None = None
         if animate:
-            result = breadth_first_search(
+            result = two_way_breadth_first_search(
                 generator.entry, generator.exit, generator.maze, my_draw
             )
         else:
-            result = breadth_first_search(
+            result = two_way_breadth_first_search(
                 generator.entry, generator.exit, generator.maze
             )
         output_maze(generator, answer)
@@ -57,12 +59,12 @@ def main() -> None:
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
 
-        # if not prompt_status:
-        #     config.strategy.next()
-        #     config.seed = random.randint(0, 9999)
-        #     config.perfect = random.choice([True, False])
-        #     time.sleep(5.0)
-        #     continue
+        if not prompt_status:
+            config.strategy.next()
+            config.seed = random.randint(0, 9999)
+            config.perfect = random.choice([True, False])
+            time.sleep(5.0)
+            continue
         if prompt_status:
             (animate
              ) = instruction(

@@ -4,4 +4,3 @@ ENTRY=0,0
 EXIT=49,29
 OUTPUT_FILE=output_maze.txt
 PERFECT=True
-SPEED=0.05
