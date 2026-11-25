@@ -56,7 +56,7 @@ class Config(BaseModel):
             )
         if x_exit >= self.width or y_exit >= self.height:
             raise ValueError(
-                f"Entry {self.entry} must be within width={self.width} "
+                f"Exit {self.exit} must be within width={self.width} "
                 f"and height={self.height}"
             )
         return self
