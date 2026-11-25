@@ -58,78 +58,6 @@ def get_next_valid_cells(
     return next_valid_cells
 
 
-def breadth_first_search(
-    entry: Coord,
-    exit: Coord,
-    maze: list[list[int]],
-    animation: Callable[[list[tuple[int, int]]], None] | None = None,
-) -> tuple[str, list[tuple[int, int]]] | None:
-    """Algorithm breadth first search used to solve the maze
-
-    Args:
-        entry: `(x, y)` coordinates of the maze entry.
-        exit: `(x, y)` coordinates of the maze exit.
-        maze: 2D-list of the wall-condition of each coordinates.
-
-    Return:
-        A string of directions for the shortest path from entry to exit
-    """
-
-    prev_cells_dict: dict[Coord, Coord] = {}
-    visited_cells: set[Coord] = {entry}
-    to_print: list[tuple[int, int]] = []
-    next_valid_cells: set[Coord] = get_next_valid_cells(
-        maze=maze,
-        visited_cells=visited_cells,
-        prev_cells_dict=prev_cells_dict,
-        cells_to_check={entry},
-        animation=animation,
-    )
-
-    # to_print.extend(sorted(next_valid_cells))
-    # animation(to_print) if animation else None
-
-    # get a connection from entry to exit
-    while (exit not in visited_cells) and next_valid_cells:
-        last_visited: set[Coord] = next_valid_cells
-        next_valid_cells = get_next_valid_cells(
-            maze=maze,
-            visited_cells=visited_cells,
-            prev_cells_dict=prev_cells_dict,
-            cells_to_check=last_visited,
-            animation=animation,
-            to_print=to_print
-        )
-
-    # return None if there is no available path
-    if exit not in visited_cells:
-        return None
-
-    # get the path from entry to exit
-    path_to_exit: list[Coord] = [exit]
-    current_cell: Coord = exit
-    while current_cell != entry:
-        current_cell = prev_cells_dict[current_cell]
-        path_to_exit.append(current_cell)
-    path_to_exit = list(reversed(path_to_exit))
-
-    # convert the path into string of directions
-    direction_str_by_offset = {
-        (0, -1): "N",
-        (1, 0): "E",
-        (0, 1): "S",
-        (-1, 0): "W",
-    }
-    direction_str: str = "".join(
-        direction_str_by_offset[(next_x - curr_x, next_y - curr_y)]
-        for (curr_x, curr_y), (next_x, next_y) in zip(
-            path_to_exit, path_to_exit[1:]
-        )
-    )
-
-    return (direction_str, path_to_exit)
-
-
 def two_way_breadth_first_search(
     entry: Coord,
     exit: Coord,
@@ -147,14 +75,13 @@ def two_way_breadth_first_search(
     Return:
         A string of directions for the shortest path from entry to exit
     """
-    if entry == exit:
-        return "", [entry]
 
     prev_cells_dict_from_entry: dict[Coord, Coord] = {}
     prev_cells_dict_from_exit: dict[Coord, Coord] = {}
     visited_cells_from_entry: set[Coord] = {entry}
     visited_cells_from_exit: set[Coord] = {exit}
     to_print: list[tuple[int, int]] = [entry, exit]
+    meet: Coord | None = None
 
     next_valid_cells_from_entry: set[Coord] = get_next_valid_cells(
         maze=maze,
@@ -173,7 +100,6 @@ def two_way_breadth_first_search(
         to_print=to_print
     )
 
-    meet: Coord | None = None
     while (
         next_valid_cells_from_entry
         and next_valid_cells_from_exit
