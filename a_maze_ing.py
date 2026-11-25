@@ -17,7 +17,7 @@ def main() -> None:
 
     config = load_config()
     prompt_status: bool = True
-    animate: bool = True
+    animate: bool = False
     delay: float = 0.01
     generator = MazeGenerator(
         width=config.width,
@@ -47,12 +47,12 @@ def main() -> None:
             result = two_way_breadth_first_search(
                 generator.entry, generator.exit, generator.maze
             )
-        output_maze(generator, answer)
         try:
             if result is None:
                 raise Exception
             else:
                 answer, solve_path = result
+                output_maze(generator, answer)
         except Exception:
             print("No valid path to exit")
         print("\033[2J\033[H", end="")
