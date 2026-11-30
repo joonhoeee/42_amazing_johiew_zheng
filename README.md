@@ -62,14 +62,11 @@ After generating a maze, use the prompt to change the settings and regenerate:
 
 | Input | Action |
 | --- | --- |
-| `1` | Cycle the maze wall colour. |
-| `2` | Choose the colour of the "42" pattern (`red`, `green`, `yellow`, `blue`, `white`, `cyan`, or `purple`). |
-| `3` | Toggle perfect/imperfect mode. |
-| `4` | Switch between the generation algorithms. |
-| `5` | Enter a seed from 0 to 9999. |
-| `6` | Toggle generation and solving animation. |
+| `1` | Open colour settings to cycle the wall colour or change the "42" pattern colour. |
+| `2` | Open maze settings to change perfect/imperfect mode, the algorithm, or the seed. |
+| `w` | Toggle generation and solving animation. |
+| `e` | Show or hide the solution path. |
 | `r` | Choose a random seed. |
-| `s` | Show or hide the solution path. |
 | Enter | Generate another maze with the current settings. |
 | `q` | Quit. |
 
@@ -81,8 +78,8 @@ comment. Values are trimmed of surrounding whitespace.
 
 | Key | Required | Format and constraints | Default |
 | --- | --- | --- | --- |
-| `WIDTH` | Yes | Integer from 2 to 200, inclusive. | — |
-| `HEIGHT` | Yes | Integer from 2 to 100, inclusive. | — |
+| `WIDTH` | Yes | Integer from 2 to 50, inclusive. | — |
+| `HEIGHT` | Yes | Integer from 2 to 50, inclusive. | — |
 | `ENTRY` | Yes | `x,y` coordinates of the entry cell. | — |
 | `EXIT` | Yes | `x,y` coordinates of the exit cell; must differ from the entry. | — |
 | `OUTPUT_FILE` | Yes | Output filename ending in `.txt`; 4 to 20 characters. | — |
@@ -91,8 +88,9 @@ comment. Values are trimmed of surrounding whitespace.
 | `STRATEGY` | No | `depth_first_search` or `hunt_and_kill`. | `depth_first_search` |
 
 Coordinates are zero-based: `0,0` is the top-left cell and `WIDTH-1,HEIGHT-1`
-is the bottom-right cell. The entry and exit must be within the maze. When the
-"42" pattern is present, neither can occupy one of its cells.
+is the bottom-right cell. The entry and exit must be within the maze; currently,
+the validators do not reject negative coordinates. When the "42" pattern is
+present, neither endpoint can occupy one of its cells.
 
 Example `config.txt`:
 
@@ -130,9 +128,9 @@ four-bit value:
 A set bit means that wall is closed. For example, hexadecimal `a` (`1010` in
 binary) means the east and west walls are closed. After the maze rows, the file
 contains a blank line, the entry coordinates, and the exit coordinates. The output
-writer can also append a final line of `N`, `E`, `S`, and `W` steps when given
-the route, but the current command-line program does not pass the route to the
-writer; the solution is shown in the terminal instead.
+writer appends a final line of `N`, `E`, `S`, and `W` steps when given a route.
+The command-line program passes the shortest-route result to the writer, so the
+solution is both written and displayed in the terminal.
 
 ## Maze generation algorithms
 
@@ -181,7 +179,7 @@ interactive display:
 ```python
 from mazegen.generator import MazeGenerator
 from mazegen.header_file import StrategyType
-from mazegen.solver import breadth_first_search
+from mazegen.solver import two_way_breadth_first_search
 
 maze = MazeGenerator(
     width=20,
@@ -195,21 +193,21 @@ maze = MazeGenerator(
 )
 maze.generate()
 
-solution = breadth_first_search(maze.entry, maze.exit, maze.maze)
+solution = two_way_breadth_first_search(maze.entry, maze.exit, maze.maze)
 if solution is not None:
     directions, cells = solution
     print(directions)
 ```
 
-`breadth_first_search` returns `None` if no route exists; otherwise it returns
-a pair containing the shortest route as direction letters and the ordered
-list of `(x, y)` cells on that route. The main program uses the package's
-bidirectional BFS implementation for the same purpose.
+`two_way_breadth_first_search` returns `None` if no route exists; otherwise it
+returns a pair containing the shortest route as direction letters and the
+ordered list of `(x, y)` cells on that route.
 
 The grid is available as `maze.maze[y][x]`, where each cell is an integer from
 0 to 15 using the wall bits described above. `maze.cells_42` contains the
-pattern coordinates. The package can be built with `make build`; the resulting
-wheel can be installed with `pip install ./mazegen-1.0.0-py3-none-any.whl`.
+pattern coordinates as `(y, x)` pairs. The package can be built with `make build`;
+the resulting wheel can be installed with
+`pip install ./mazegen-1.0.0-py3-none-any.whl`.
 
 ## Team and project management
 

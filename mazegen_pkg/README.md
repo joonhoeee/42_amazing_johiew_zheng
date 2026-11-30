@@ -44,7 +44,7 @@ Import functionality from the package's submodules:
 ```python
 from mazegen.generator import MazeGenerator
 from mazegen.header_file import StrategyType
-from mazegen.solver import breadth_first_search
+from mazegen.solver import two_way_breadth_first_search
 
 generator = MazeGenerator(
     width=20,
@@ -58,7 +58,7 @@ generator = MazeGenerator(
 )
 generator.generate()
 
-result = breadth_first_search(
+result = two_way_breadth_first_search(
     generator.entry,
     generator.exit,
     generator.maze,
@@ -74,11 +74,9 @@ Optional settings are `seed` (default `None`), `perfect` (default `False`),
 `color` (default `0`), `color_42` (default ANSI code `96`), and `strategy`
 (default `StrategyType.DEPTH_FIRST_SEARCH`).
 
-`breadth_first_search` returns `None` when no route is found. Otherwise it
-returns `(directions, path_cells)`: the direction string uses `N`, `E`, `S`,
-and `W`, and `path_cells` is an ordered list of `(x, y)` coordinates. For
-bidirectional search, use `two_way_breadth_first_search` from
-`mazegen.solver`.
+`two_way_breadth_first_search` returns `None` when no route is found. Otherwise
+it returns `(directions, path_cells)`: the direction string uses `N`, `E`, `S`,
+and `W`, and `path_cells` is an ordered list of `(x, y)` coordinates.
 
 ### Render and save
 
@@ -106,8 +104,8 @@ directory; it does not take a filename argument. The config has one
 
 | Key | Format |
 | --- | --- |
-| `WIDTH` | Integer from 2 to 200. |
-| `HEIGHT` | Integer from 2 to 100. |
+| `WIDTH` | Integer from 2 to 50. |
+| `HEIGHT` | Integer from 2 to 50. |
 | `ENTRY` | Entry coordinates as `x,y`. |
 | `EXIT` | Exit coordinates as `x,y`, different from the entry. |
 | `OUTPUT_FILE` | Filename ending in `.txt`, 4 to 20 characters long. |
