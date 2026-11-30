@@ -75,14 +75,13 @@ def two_way_breadth_first_search(
     Return:
         A string of directions for the shortest path from entry to exit
     """
-    if entry == exit:
-        return "", [entry]
 
     prev_cells_dict_from_entry: dict[Coord, Coord] = {}
     prev_cells_dict_from_exit: dict[Coord, Coord] = {}
     visited_cells_from_entry: set[Coord] = {entry}
     visited_cells_from_exit: set[Coord] = {exit}
     to_print: list[tuple[int, int]] = [entry, exit]
+    meet: Coord | None = None
 
     next_valid_cells_from_entry: set[Coord] = get_next_valid_cells(
         maze=maze,
@@ -101,7 +100,6 @@ def two_way_breadth_first_search(
         to_print=to_print,
     )
 
-    meet: Coord | None = None
     while (
         next_valid_cells_from_entry
         and next_valid_cells_from_exit
