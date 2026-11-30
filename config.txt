@@ -1,6 +1,15 @@
+# Maze dimensions in cells
 WIDTH=20
 HEIGHT=15
+
+# Entry and exit coordinates (x,y)
 ENTRY=0,0
 EXIT=19,14
+
 OUTPUT_FILE=maze.txt
 PERFECT=True
+
+# Optional
+SPEED=0.05
+SEED=42
+STRATEGY=hunt_and_kill

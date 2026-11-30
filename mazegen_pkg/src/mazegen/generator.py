@@ -21,6 +21,7 @@ class MazeGenerator:
         entry: tuple[int, int],
         exit: tuple[int, int],
         output_file: str,
+        speed: float,
         seed: int | None = None,
         perfect: bool = False,
         color: int = 0,
@@ -56,6 +57,7 @@ class MazeGenerator:
         self.color_42 = color_42
         self.strategy = strategy
         self.animate: bool = False
+        self.speed: float = speed
 
     def reinitialize(self) -> None:
         """Clear the generated maze and visitation grids."""

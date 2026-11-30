@@ -32,6 +32,7 @@ class Config(BaseModel):
     # Optional argument attributes
     strategy: StrategyType = StrategyType.DEPTH_FIRST_SEARCH
     seed: int = 42
+    speed: float = 0.05
 
     @model_validator(mode="after")
     def check_entry(self) -> "Config":
@@ -105,6 +106,8 @@ def load_config() -> Config:
         file_content = remove_comments(file_content)
         config_dict: dict[str, str] = {}
         for line in file_content:
+            if line == "":
+                continue
             key, value = line.split("=", maxsplit=1)
             config_dict[key.strip()] = value.strip()
 
@@ -120,6 +123,8 @@ def load_config() -> Config:
             config_values["seed"] = config_dict["SEED"]
         if config_dict.get("STRATEGY"):
             config_values["strategy"] = config_dict["STRATEGY"]
+        if config_dict.get("SPEED"):
+            config_values["speed"] = config_dict["SPEED"]
 
         config = Config.model_validate(config_values)
     except FileNotFoundError as file_error:

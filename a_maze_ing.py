@@ -17,10 +17,9 @@ def main() -> None:
     def my_draw(highlight: list[tuple[int, int]]) -> None:
         frame = display.output(generator, highlight=highlight)
         print("\033[H" + frame, end="", flush=True)
-        time.sleep(delay)
+        time.sleep(generator.speed)
 
     config = load_config()
-    delay: float = 0.01
     generator = MazeGenerator(
         width=config.width,
         height=config.height,
@@ -30,6 +29,7 @@ def main() -> None:
         seed=config.seed,
         perfect=config.perfect,
         strategy=config.strategy,
+        speed=config.speed,
     )
 
     while True:

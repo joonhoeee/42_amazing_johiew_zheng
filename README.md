@@ -53,6 +53,7 @@ Other useful Make targets:
 | --- | --- |
 | `make debug` | Run the program with Python's `pdb` debugger. |
 | `make lint` | Run `flake8` and `mypy` using the project settings. |
+| `make lint-strict` | Run `flake8` and `mypy --strict`. |
 | `make build` | Build the `mazegen` package into a wheel and source archive. |
 | `make clean` | Remove Python caches and package build artifacts. |
 
@@ -105,12 +106,15 @@ EXIT=49,29
 
 OUTPUT_FILE=output_maze.txt
 PERFECT=True
+
+# Optional
+SPEED=0.05
 SEED=42
 STRATEGY=depth_first_search
 ```
 
 The configuration is parsed and validated with Pydantic. The defaults for
-`SEED` and `STRATEGY` apply when those optional lines are omitted.
+`SEED`, `SPEED` and `STRATEGY` apply when those optional lines are omitted.
 
 ## Output file format
 
@@ -190,6 +194,7 @@ maze = MazeGenerator(
     seed=42,
     perfect=True,
     strategy=StrategyType.DEPTH_FIRST_SEARCH,
+    speed=0.05
 )
 maze.generate()
 
