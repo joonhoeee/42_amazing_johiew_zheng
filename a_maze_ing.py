@@ -57,6 +57,7 @@ def main() -> None:
                 output_maze(generator, answer)
         except Exception:
             print("No valid path to exit")
+            sys.exit()
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
 

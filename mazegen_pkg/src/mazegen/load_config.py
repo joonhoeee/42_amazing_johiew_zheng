@@ -31,8 +31,8 @@ class Config(BaseModel):
 
     # Optional argument attributes
     strategy: StrategyType = StrategyType.DEPTH_FIRST_SEARCH
-    seed: int = 42
-    speed: float = 0.05
+    seed: int = Field(ge=0, le=9999, default=42)
+    speed: float = Field(ge=0.001, le=0.1, default=0.05)
 
     @model_validator(mode="after")
     def check_entry(self) -> "Config":
@@ -42,6 +42,10 @@ class Config(BaseModel):
             raise ValueError(
                 f"Entry {self.entry} must be within width={self.width} "
                 f"and height={self.height}"
+            )
+        if x < 0 or y < 0:
+            raise ValueError(
+                f"Entry {self.entry} must be positive value."
             )
         return self
 
@@ -61,6 +65,10 @@ class Config(BaseModel):
             raise ValueError(
                 f"Exit {self.exit} must be within width={self.width} "
                 f"and height={self.height}"
+            )
+        if x_exit < 0 or y_exit < 0:
+            raise ValueError(
+                f"Entry {self.exit} must be positive value."
             )
         return self
 
@@ -88,10 +96,13 @@ def remove_comments(file_content: list[str]) -> list[str]:
     Returns:
         a list of strings without comments.
     """
+    new_content: list[str] = []
     for line in file_content:
         if line.startswith("#"):
-            file_content.remove(line)
-    return file_content
+            continue
+        else:
+            new_content.append(line)
+    return new_content
 
 
 def load_config() -> Config:
@@ -101,7 +112,7 @@ def load_config() -> Config:
         A class of Config
     """
     try:
-        with open("config.txt") as fd:
+        with open(sys.argv[1]) as fd:
             file_content = fd.read().splitlines()
         file_content = remove_comments(file_content)
         config_dict: dict[str, str] = {}
@@ -132,6 +143,9 @@ def load_config() -> Config:
             f"File Not Found, {file_error.strerror}: '{file_error.filename}'"
         )
         sys.exit(1)
+    except ValueError as e:
+        print(f'Value Error: config format {e}')
+        sys.exit()
     except ValidationError as validation_error:
         for detail in validation_error.errors():
             if detail["loc"]:

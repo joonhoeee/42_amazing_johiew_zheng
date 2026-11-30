@@ -12,4 +12,4 @@ PERFECT=True
 # Optional
 SPEED=0.05
 SEED=42
-STRATEGY=hunt_and_kill
+STRATEGY=depth_first_search

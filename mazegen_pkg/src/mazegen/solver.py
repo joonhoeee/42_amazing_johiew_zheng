@@ -71,6 +71,7 @@ def two_way_breadth_first_search(
         entry: `(x, y)` coordinates of the maze entry.
         exit: `(x, y)` coordinates of the maze exit.
         maze: 2D-list of the wall-condition of each coordinates.
+        animation: Optional callback invoked with newly visited coordinates.
 
     Return:
         A string of directions for the shortest path from entry to exit
