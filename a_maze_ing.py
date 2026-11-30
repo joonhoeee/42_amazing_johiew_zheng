@@ -15,7 +15,7 @@ def main() -> None:
         time.sleep(delay)
 
     config = load_config()
-    animate: bool = True
+    animate: bool = False
     delay: float = 0.01
     generator = MazeGenerator(
         width=config.width,

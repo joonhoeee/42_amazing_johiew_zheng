@@ -18,8 +18,8 @@ class MazeGenerator:
         self,
         width: int,
         height: int,
-        entry: tuple,
-        exit: tuple,
+        entry: tuple[int, int],
+        exit: tuple[int, int],
         output_file: str,
         seed: int | None = None,
         perfect: bool = False,
@@ -105,7 +105,7 @@ class MazeGenerator:
     def imperfect_insert(self, y: int, x: int) -> None:
         """Open an eligible neighbouring wall to add an extra passage."""
         directions = [(-1, 0, 1, 4), (0, 1, 2, 8), (1, 0, 4, 1), (0, -1, 8, 2)]
-        edge_dead_end_open: list[tuple] = []
+        edge_dead_end_open: list[tuple[int, int, int, int, int, int]] = []
         if self.maze[y][x] in (7, 11, 13, 14, 15):
             for direction in directions:
                 dy, dx, nb, ob = direction

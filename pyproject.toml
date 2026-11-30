@@ -17,8 +17,6 @@ dev = [
 ]
 
 [tool.mypy]
-mypy_path = "mazegen_pkg/src"
-explicit_package_bases = true
 exclude = ['\.venv/', 'build/', 'dist/']
 
 [tool.uv.workspace]
