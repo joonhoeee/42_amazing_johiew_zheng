@@ -5,7 +5,6 @@ from mazegen.prompt import instruction
 from mazegen.load_config import load_config
 from mazegen.solver import two_way_breadth_first_search
 import time
-import random
 
 
 def main() -> None:
@@ -16,7 +15,6 @@ def main() -> None:
         time.sleep(delay)
 
     config = load_config()
-    prompt_status: bool = True
     animate: bool = True
     delay: float = 0.01
     generator = MazeGenerator(
@@ -58,17 +56,9 @@ def main() -> None:
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
 
-        if not prompt_status:
-            config.strategy.next()
-            config.seed = random.randint(0, 9999)
-            config.perfect = random.choice([True, False])
-            time.sleep(5.0)
-            continue
-        if prompt_status:
-            (animate
-             ) = instruction(
-                generator, animate, solve_path
-            )
+        animate = instruction(
+            generator, animate, solve_path
+        )
 
 
 if __name__ == "__main__":

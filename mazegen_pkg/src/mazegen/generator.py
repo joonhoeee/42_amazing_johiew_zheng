@@ -67,9 +67,9 @@ class MazeGenerator:
             ex, ey = self.exit
             sx, sy = self.entry
             if (ey, ex) in self.cells_42:
-                raise Exception('Exit cannot overlap 42.')
+                raise Exception("Exit cannot overlap 42.")
             if (sy, sx) in self.cells_42:
-                raise Exception('Entry cannot overlap 42.')
+                raise Exception("Entry cannot overlap 42.")
         except Exception as e:
             print(e)
             sys.exit()

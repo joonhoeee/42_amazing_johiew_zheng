@@ -7,9 +7,7 @@ from .header_file import Colour42
 
 
 def instruction(
-    maze: MazeGenerator,
-    animate: bool,
-    solve_path: list[tuple[int, int]]
+    maze: MazeGenerator, animate: bool, solve_path: list[tuple[int, int]]
 ) -> bool:
     """Prompt the user to adjust settings, redraw the maze, or quit.
 
@@ -63,8 +61,10 @@ def instruction(
                 print(display.output(maze, solve_path))
             elif user_input1 == "2":
                 print(f"\033[{maze.height * 2 + 5};1H\033[J", end="")
-                text: str = input("Color (red / green / yellow / blue"
-                                  " white / cyan / purple): ")
+                text: str = input(
+                    "Color (red / green / yellow / blue"
+                    " white / cyan / purple): "
+                )
                 maze.color_42 = Colour42[text.strip().upper()].value
                 print("\033[2J\033[H", end="")
                 print(display.output(maze, solve_path))

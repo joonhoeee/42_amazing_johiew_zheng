@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by johiew, zheng.*
+*This project has been created as part of the 42 curriculum by zheng, johiew.*
 
 # `mazegen`
 
@@ -181,6 +181,7 @@ newly reached `(x, y)` coordinates:
 ```python
 def draw_frame(cells: list[tuple[int, int]]) -> None:
     print("Visited:", cells)
+
 
 generator.generate(animation=draw_frame)
 ```
