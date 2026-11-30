@@ -32,7 +32,7 @@ fix:
 	uvx ruff check --fix --select E,W,F mazegen_pkg
 
 check:
-	python3 maze_analyzer.py output_maze.txt
+	python3 maze_analyzer.py maze.txt
 
 .PHONY: install run clean lint lint-strict fix debug check
 .SILENT: install run clean lint lint-strict fix debug check
