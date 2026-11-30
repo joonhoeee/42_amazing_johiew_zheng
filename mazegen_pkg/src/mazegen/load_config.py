@@ -20,11 +20,13 @@ class Config(BaseModel):
     """
 
     # Required attributes
-    width: int = Field(ge=2, le=200)
-    height: int = Field(ge=2, le=100)
+    width: int = Field(ge=2, le=50)
+    height: int = Field(ge=2, le=50)
     entry: tuple[int, int]
     exit: tuple[int, int]
-    output_file: str = Field(min_length=4, max_length=20)
+    output_file: str = Field(
+        pattern=r"^[A-Za-z0-9_.-]+$", min_length=4, max_length=20
+    )
     perfect: bool
 
     # Optional argument attributes
@@ -67,6 +69,11 @@ class Config(BaseModel):
         if self.output_file[-4:] != ".txt":
             raise ValueError(
                 f"Output file {self.output_file} must ended with '.txt'"
+            )
+        if self.output_file.startswith(('.', '-')):
+            raise ValueError(
+                f"Output file {self.output_file} cannot start with "
+                "'.' or '-'"
             )
         return self
 

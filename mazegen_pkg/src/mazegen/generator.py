@@ -55,6 +55,7 @@ class MazeGenerator:
         self.color = color
         self.color_42 = color_42
         self.strategy = strategy
+        self.animate: bool = False
 
     def reinitialize(self) -> None:
         """Clear the generated maze and visitation grids."""

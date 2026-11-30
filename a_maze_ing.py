@@ -5,9 +5,14 @@ from mazegen.prompt import instruction
 from mazegen.load_config import load_config
 from mazegen.solver import two_way_breadth_first_search
 import time
+import sys
 
 
 def main() -> None:
+
+    if len(sys.argv) != 2:
+        print('Usage: python3 a_maze_ing.py <config file>')
+        sys.exit()
 
     def my_draw(highlight: list[tuple[int, int]]) -> None:
         frame = display.output(generator, highlight=highlight)
@@ -15,7 +20,6 @@ def main() -> None:
         time.sleep(delay)
 
     config = load_config()
-    animate: bool = False
     delay: float = 0.01
     generator = MazeGenerator(
         width=config.width,
@@ -31,13 +35,13 @@ def main() -> None:
     while True:
         print("\033[2J\033[H", end="")
 
-        if animate:
+        if generator.animate:
             generator.generate(my_draw)
         else:
             generator.generate()
 
         answer: str | None = None
-        if animate:
+        if generator.animate:
             result = two_way_breadth_first_search(
                 generator.entry, generator.exit, generator.maze, my_draw
             )
@@ -56,8 +60,8 @@ def main() -> None:
         print("\033[2J\033[H", end="")
         print(display.output(generator, solve_path))
 
-        animate = instruction(
-            generator, animate, solve_path
+        instruction(
+            generator, solve_path
         )
 
 

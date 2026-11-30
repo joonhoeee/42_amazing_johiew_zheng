@@ -3,10 +3,10 @@ install:
 	uv sync
 
 run:
-	uv run python a_maze_ing.py config.txt
+	uv run python3 a_maze_ing.py config.txt
 
 debug:
-	uv run python -m pdb a_maze_ing.py config.txt
+	uv run python3 -m pdb a_maze_ing.py config.txt
 
 lint:
 	uv run flake8 .

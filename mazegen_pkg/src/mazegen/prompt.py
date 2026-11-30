@@ -7,8 +7,8 @@ from .header_file import Colour42
 
 
 def instruction(
-    maze: MazeGenerator, animate: bool, solve_path: list[tuple[int, int]]
-) -> bool:
+    maze: MazeGenerator, solve_path: list[tuple[int, int]]
+) -> None:
     """Prompt the user to adjust settings, redraw the maze, or quit.
 
     The prompt can toggle maze type, generation strategy, animation, and
@@ -17,7 +17,6 @@ def instruction(
 
     Args:
         maze: Generated maze whose settings may be changed.
-        animate: Current animation setting.
         solve_path: Solution cells as ``(x, y)`` coordinates.
 
     Returns:
@@ -32,8 +31,9 @@ def instruction(
             maze_type = "Perfect" if maze.perfect else "Imperfect"
             print(
                 f"Seed number: {maze.seed} Maze type: {maze_type} "
-                f"MazeGen: {maze.strategy.name} Animation: {animate}"
+                f"MazeGen: {maze.strategy.name} Animation: {maze.animate}"
             )
+            print("=== A_maze_ing ===")
             print("(Enter) Run with new settings")
             print("(1) Color")
             print("(2) Change maze settings")
@@ -111,10 +111,10 @@ def instruction(
                 print(f"\033[{maze.height * 2 + 5};1H\033[J", end="")
                 maze.seed = int(input("Seed: "))
             elif user_input1 == "w":
-                if animate:
-                    animate = False
+                if maze.animate:
+                    maze.animate = False
                 else:
-                    animate = True
+                    maze.animate = True
             elif user_input1 == "":
                 break
             else:
@@ -122,5 +122,3 @@ def instruction(
                 print("Invalid input, try again!")
         except Exception as e:
             print(e)
-
-    return animate
