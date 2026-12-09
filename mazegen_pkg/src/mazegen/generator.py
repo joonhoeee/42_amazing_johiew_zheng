@@ -131,7 +131,7 @@ class MazeGenerator:
                 ):
                     edge_dead_end_open.append((y, x, ny, nx, nb, ob))
             if self.maze[y][x] in (7, 11, 13, 14) and edge_dead_end_open:
-                cy, cx, ny, nx, nb, ob = random.choice(edge_dead_end_open)
+                cy, cx, ny, nx, nb, ob = self.rng.choice(edge_dead_end_open)
                 self.maze[cy][cx] -= nb
                 self.maze[ny][nx] -= ob
 

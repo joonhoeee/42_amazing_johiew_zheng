@@ -13,7 +13,7 @@ The package provides:
 - A `MazeGenerator` supporting recursive backtracking and hunt-and-kill.
 - Perfect mazes and imperfect mazes with additional open passages.
 - Optional animation callbacks during maze generation and solving.
-- Breadth-first and bidirectional breadth-first shortest-path solvers.
+- A bidirectional breadth-first shortest-path solver.
 - ANSI-colour terminal rendering and hexadecimal text-file output.
 - Configuration loading and an interactive terminal prompt.
 
@@ -52,6 +52,7 @@ generator = MazeGenerator(
     entry=(0, 0),
     exit=(19, 14),
     output_file="maze.txt",
+    speed=0.05,
     seed=42,
     perfect=True,
     strategy=StrategyType.DEPTH_FIRST_SEARCH,
@@ -69,7 +70,8 @@ directions, path_cells = result
 print(directions)
 ```
 
-`MazeGenerator` requires `width`, `height`, `entry`, `exit`, and `output_file`.
+`MazeGenerator` requires `width`, `height`, `entry`, `exit`, `output_file`, and
+`speed` (the delay in seconds an animation callback can use between frames).
 Optional settings are `seed` (default `None`), `perfect` (default `False`),
 `color` (default `0`), `color_42` (default ANSI code `96`), and `strategy`
 (default `StrategyType.DEPTH_FIRST_SEARCH`).
@@ -98,9 +100,11 @@ it appends the route string after those coordinates.
 
 ### Use the configuration loader
 
-`load_config()` reads a file named `config.txt` from the current working
-directory; it does not take a filename argument. The config has one
-`KEY=VALUE` pair per line, with `#`-prefixed comment lines. Required keys are:
+`load_config()` reads the file named by the first command-line argument
+(`sys.argv[1]`); it does not take a filename argument. If the file is missing
+or a value is invalid, it prints an error and exits the program. The config
+has one `KEY=VALUE` pair per line, with `#`-prefixed comment lines; unknown
+keys are ignored. Required keys are:
 
 | Key | Format |
 | --- | --- |
@@ -108,14 +112,15 @@ directory; it does not take a filename argument. The config has one
 | `HEIGHT` | Integer from 2 to 50. |
 | `ENTRY` | Entry coordinates as `x,y`. |
 | `EXIT` | Exit coordinates as `x,y`, different from the entry. |
-| `OUTPUT_FILE` | Filename ending in `.txt`, 4 to 20 characters long. |
+| `OUTPUT_FILE` | Filename ending in `.txt`, 4 to 20 characters from letters, digits, `_`, `.` and `-`; cannot start with `.` or `-`. |
 | `PERFECT` | Boolean value. |
 
 Optional keys:
 
 | Key | Values | Default |
 | --- | --- | --- |
-| `SEED` | Integer | `42` |
+| `SEED` | Integer from 0 to 9999 | `42` |
+| `SPEED` | Animation frame delay in seconds, from 0.001 to 0.1 | `0.05` |
 | `STRATEGY` | `depth_first_search` or `hunt_and_kill` | `depth_first_search` |
 
 Example:
@@ -128,14 +133,15 @@ EXIT=19,14
 OUTPUT_FILE=maze.txt
 PERFECT=True
 SEED=42
+SPEED=0.05
 STRATEGY=depth_first_search
 ```
 
-Coordinates are zero-based, with `(0, 0)` at the top-left. The intended range
-is `0 <= x < WIDTH` and `0 <= y < HEIGHT`; the current config validators check
-the upper bounds but do not reject negative coordinates. When a "42" pattern
-is generated (width greater than 8 and height greater than 6), the generator
-also rejects endpoints that overlap its pattern cells.
+Coordinates are zero-based, with `(0, 0)` at the top-left. The valid range is
+`0 <= x < WIDTH` and `0 <= y < HEIGHT`; the config validators reject anything
+outside it. When a "42" pattern is generated (width greater than 8 and height
+greater than 6), `generate()` also rejects endpoints that overlap its pattern
+cells by printing a message and exiting the program.
 
 ## Maze representation and algorithms
 
@@ -169,9 +175,9 @@ adds another traversal pattern without requiring a backtracking stack.
 
 With `perfect=True`, generation avoids adding extra passages. With
 `perfect=False`, the generator may open additional walls to introduce loops.
-The same seed and settings reproduce the carving choices in perfect mode.
-Imperfect-mode extra passages also use Python's module-level random generator,
-so the seed alone does not guarantee identical imperfect mazes.
+All random choices, including the extra passages of imperfect mode, come
+from the generator's seeded random-number generator, so the same seed and
+settings reproduce the same maze in either mode.
 
 To animate, pass a callback to `generate()`. The callback receives a list of
 newly reached `(x, y)` coordinates:

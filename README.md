@@ -42,10 +42,16 @@ make install
 make run
 ```
 
-`make run` starts `a_maze_ing.py`, which reads `config.txt` from the current
-working directory. Edit that file before running to change the maze settings.
-The generated maze is printed in the terminal and saved to the path specified
-by `OUTPUT_FILE`.
+`make run` starts `a_maze_ing.py` with the repository's `config.txt`. Edit
+that file before running to change the maze settings. The generated maze is
+printed in the terminal and saved to the file named by `OUTPUT_FILE`.
+
+The program takes the config file path as its only argument, so another file
+can be used by running it directly:
+
+```sh
+uv run python3 a_maze_ing.py <config file>
+```
 
 Other useful Make targets:
 
@@ -55,6 +61,7 @@ Other useful Make targets:
 | `make lint` | Run `flake8` and `mypy` using the project settings. |
 | `make lint-strict` | Run `flake8` and `mypy --strict`. |
 | `make build` | Build the `mazegen` package into a wheel and source archive. |
+| `make fix` | Format `mazegen_pkg` with Ruff and apply its safe lint fixes. |
 | `make clean` | Remove Python caches and package build artifacts. |
 
 ### Interactive controls
@@ -64,7 +71,7 @@ After generating a maze, use the prompt to change the settings and regenerate:
 | Input | Action |
 | --- | --- |
 | `1` | Open colour settings to cycle the wall colour or change the "42" pattern colour. |
-| `2` | Open maze settings to change perfect/imperfect mode, the algorithm, or the seed. |
+| `2` | Open maze settings to change perfect/imperfect mode, the algorithm, or the seed. The change applies to the next generated maze. |
 | `w` | Toggle generation and solving animation. |
 | `e` | Show or hide the solution path. |
 | `r` | Choose a random seed. |
@@ -73,25 +80,31 @@ After generating a maze, use the prompt to change the settings and regenerate:
 
 ## Configuration file
 
-The program reads `config.txt` in the current working directory. Use one
-`KEY=VALUE` pair per line. A line whose first character is `#` is treated as a
-comment. Values are trimmed of surrounding whitespace.
+The program reads the config file given as its command-line argument. Use one
+`KEY=VALUE` pair per line. Blank lines are skipped, and a line whose first
+character is `#` is treated as a comment; a `#` after leading spaces or at the
+end of a line is not. Keys and values are trimmed of surrounding whitespace,
+and keys other than those listed below are ignored.
 
 | Key | Required | Format and constraints | Default |
 | --- | --- | --- | --- |
 | `WIDTH` | Yes | Integer from 2 to 50, inclusive. | — |
 | `HEIGHT` | Yes | Integer from 2 to 50, inclusive. | — |
-| `ENTRY` | Yes | `x,y` coordinates of the entry cell. | — |
-| `EXIT` | Yes | `x,y` coordinates of the exit cell; must differ from the entry. | — |
-| `OUTPUT_FILE` | Yes | Output filename ending in `.txt`; 4 to 20 characters. | — |
+| `ENTRY` | Yes | `x,y` coordinates of the entry cell, inside the maze. | — |
+| `EXIT` | Yes | `x,y` coordinates of the exit cell, inside the maze; must differ from the entry. | — |
+| `OUTPUT_FILE` | Yes | Output filename ending in `.txt`; 4 to 20 characters from letters, digits, `_`, `.` and `-`; cannot start with `.` or `-`. | — |
 | `PERFECT` | Yes | `True` or `False` (case-insensitive through Pydantic's boolean parsing). | — |
-| `SEED` | No | Integer used to initialize the random number generator. | `42` |
+| `SEED` | No | Integer from 0 to 9999 used to initialize the random number generator. | `42` |
+| `SPEED` | No | Delay in seconds between animation frames, from 0.001 to 0.1. | `0.05` |
 | `STRATEGY` | No | `depth_first_search` or `hunt_and_kill`. | `depth_first_search` |
 
 Coordinates are zero-based: `0,0` is the top-left cell and `WIDTH-1,HEIGHT-1`
-is the bottom-right cell. The entry and exit must be within the maze; currently,
-the validators do not reject negative coordinates. When the "42" pattern is
+is the bottom-right cell. The entry and exit must be within the maze, so
+negative or out-of-range coordinates are rejected. When the "42" pattern is
 present, neither endpoint can occupy one of its cells.
+
+If the file is missing or a value is invalid, the program prints an error and
+stops without generating a maze.
 
 Example `config.txt`:
 
@@ -167,7 +180,8 @@ configuration.
 
 In imperfect mode, the generator also opens eligible additional internal
 walls while processing dead ends, adding loops to the carved passages. The
-amount and placement of those passages depend on the generation run.
+openings are chosen with the same seeded random-number generator, so a given
+seed and configuration reproduce the same imperfect maze.
 
 The "42" pattern is represented by fully closed cells and excluded from maze
 carving when the dimensions are greater than 8 by 6. Smaller mazes omit the
@@ -203,6 +217,10 @@ if solution is not None:
     directions, cells = solution
     print(directions)
 ```
+
+`MazeGenerator` requires `width`, `height`, `entry`, `exit`, `output_file`, and
+`speed`; the other arguments are optional. When the "42" pattern is present and
+an endpoint overlaps it, `generate()` prints a message and exits the program.
 
 `two_way_breadth_first_search` returns `None` if no route exists; otherwise it
 returns a pair containing the shortest route as direction letters and the
