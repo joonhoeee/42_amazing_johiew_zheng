@@ -1,15 +1,15 @@
 # Maze dimensions in cells
-WIDTH=20
-HEIGHT=15
+WIDTH=40
+HEIGHT=20
 
 # Entry and exit coordinates (x,y)
 ENTRY=0,0
-EXIT=19,14
+EXIT=39,19
 
 OUTPUT_FILE=maze.txt
 PERFECT=True
 
 # Optional
-SPEED=0.05
+SPEED=0.01
 SEED=42
 STRATEGY=depth_first_search
